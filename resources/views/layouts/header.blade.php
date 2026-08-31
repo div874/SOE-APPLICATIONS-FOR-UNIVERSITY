@@ -66,89 +66,88 @@
     <!-- partial:partials/_sidebar.html -->
     <nav class="sidebar sidebar-offcanvas" id="sidebar">
         <ul class="nav">
-        @if(!auth()->user()->is_admin)
-        <li class="nav-item">
-                <a class="nav-link" href="{{ url('/home') }}">
-                   <i class="icon-grid menu-icon"></i>
-                    <span class="menu-title">Home</span>
-                </a>
-            </li>
-        @endif
-             @if(auth()->user()->is_admin) 
-             
-             <li class="nav-item">
-                <a class="nav-link" href="{{ url('/home') }}">
-                    <i class="icon-grid menu-icon"></i>
-                    <span class="menu-title">Dashboard</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('loan.index') }}">
-                <i class="icon-layout menu-icon"></i>
-                    <span class="menu-title">All Applications</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('disbursement.index') }}">
-                    <i class="icon-bar-graph menu-icon"></i>
-                    <span class="menu-title">Disbursements</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('loan.create') }}">
-                    <i class="icon-paper menu-icon"></i>
-                    <span class="menu-title">Application Form</span>
-                </a>
-            </li>
-
+            @if(auth()->user()->role === 'university')
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('university.dashboard') }}">
+                        <i class="icon-columns menu-icon text-primary"></i>
+                        <span class="menu-title font-weight-bold">University Portal</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('profile.index') }}">
+                        <i class="icon-cog menu-icon"></i>
+                        <span class="menu-title">Profile</span>
+                    </a>
+                </li>
+            @elseif(auth()->user()->is_admin)
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('/home') }}">
+                        <i class="icon-grid menu-icon"></i>
+                        <span class="menu-title">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('loan.index') }}">
+                        <i class="icon-layout menu-icon"></i>
+                        <span class="menu-title">All Applications</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('disbursement.index') }}">
+                        <i class="icon-bar-graph menu-icon"></i>
+                        <span class="menu-title">Disbursements</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('loan.create') }}">
+                        <i class="icon-paper menu-icon"></i>
+                        <span class="menu-title">Application Form</span>
+                    </a>
+                </li>
+            @else
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('/home') }}">
+                        <i class="icon-grid menu-icon"></i>
+                        <span class="menu-title">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('loan.create') }}">
+                        <i class="icon-paper menu-icon"></i>
+                        <span class="menu-title">Application Form</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('documents.index') }}">
+                        <i class="icon-upload menu-icon"></i>
+                        <span class="menu-title">Documents Upload</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('loan.index') }}">
+                        <i class="icon-head menu-icon"></i>
+                        <span class="menu-title">My Application & Offer</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('disbursement.index') }}">
+                        <i class="icon-bar-graph menu-icon"></i>
+                        <span class="menu-title">Disbursement Status</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('notifications.index') }}">
+                        <i class="icon-bell menu-icon"></i>
+                        <span class="menu-title">Notifications</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('profile.index') }}">
+                        <i class="icon-cog menu-icon"></i>
+                        <span class="menu-title">Profile & University</span>
+                    </a>
+                </li>
             @endif
-
-            @if(!auth()->user()->is_admin)
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('loan.create') }}">
-                    <i class="icon-paper menu-icon"></i>
-                    <span class="menu-title">Application Form</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('documents.index') }}">
-                    <i class="icon-upload menu-icon"></i>
-                    <span class="menu-title">Documents Upload</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('loan.index') }}">
-                    <i class="icon-head menu-icon"></i>
-                    <span class="menu-title">My Application & Offer</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('disbursement.index') }}">
-                    <i class="icon-bar-graph menu-icon"></i>
-                    <span class="menu-title">Disbursement Status</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('notifications.index') }}">
-                    <i class="icon-bell menu-icon"></i>
-                    <span class="menu-title">Notifications</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('profile.index') }}">
-                    <i class="icon-cog menu-icon"></i>
-                    <span class="menu-title">Profile & University</span>
-                </a>
-            </li>
-@endif
             <br> <br> <br> <br> <br> <br> <br> <br> 
 
 

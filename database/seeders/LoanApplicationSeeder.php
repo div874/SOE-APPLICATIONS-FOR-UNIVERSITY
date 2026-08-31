@@ -10,8 +10,8 @@ class LoanApplicationSeeder extends Seeder
 {
     public function run()
     {
-        // Create sample loan applications for existing users
-        $users = User::all(); // Retrieve all users
+        // Create sample loan applications for student users
+        $users = User::where('role', 'student')->get();
 
         foreach ($users as $user) {
             LoanApplication::create([

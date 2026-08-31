@@ -7,6 +7,9 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('home'); // Make sure this view file exists
+        if (auth()->user()->role === 'university') {
+            return redirect()->route('university.dashboard');
+        }
+        return view('home');
     }
 }

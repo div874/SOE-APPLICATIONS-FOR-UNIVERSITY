@@ -32,8 +32,17 @@ Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\DisbursementController;
+use App\Http\Controllers\UniversityController;
 
 Route::group(['middleware' => 'auth'], function () {
+    // University Portal Routes
+    Route::get('/university/dashboard', [UniversityController::class, 'dashboard'])->name('university.dashboard');
+    Route::get('/university/student/{id}', [UniversityController::class, 'studentDetail'])->name('university.student');
+    Route::post('/university/student/{id}/admission', [UniversityController::class, 'updateAdmission'])->name('university.admission');
+    Route::post('/university/student/{id}/recommendation', [UniversityController::class, 'updateRecommendation'])->name('university.recommendation');
+    Route::post('/university/document/{id}/verify', [UniversityController::class, 'verifyDocument'])->name('university.verifyDocument');
+    Route::post('/university/student/{id}/enrollment', [UniversityController::class, 'updateEnrollment'])->name('university.enrollment');
+
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

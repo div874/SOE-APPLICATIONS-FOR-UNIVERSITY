@@ -15,6 +15,7 @@ class User extends Authenticatable
         'email',
         'password',
         'university',
+        'role',
         'is_admin',  // Ensure 'is_admin' is in the fillable properties
     ];
 

@@ -14,14 +14,28 @@ class UserSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'admin@example.com',
             'password' => Hash::make('password123'),
+            'role' => 'admin',
             'is_admin' => true,
         ]);
 
-        // Other users
+        // University Representative User
+        User::create([
+            'name' => 'IBC Manchester Representative',
+            'email' => 'university@example.com',
+            'password' => Hash::make('password123'),
+            'university' => 'IBC Manchester',
+            'role' => 'university',
+            'is_admin' => false,
+        ]);
+
+        // Student user
         User::create([
             'name' => 'Student User',
             'email' => 'student@example.com',
             'password' => Hash::make('password123'),
+            'university' => 'IBC Manchester',
+            'role' => 'student',
+            'is_admin' => false,
         ]);
     }
 }
