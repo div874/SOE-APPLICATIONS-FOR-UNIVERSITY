@@ -4,71 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
-    <title>Loan Processing Application</title>
+    <title>BTCS - Bubere Technology Consulting Services</title>
     <style>
         body {
-            font-family: 'Roboto', sans-serif;
-            color: #333;
-            background: url("{{ asset('images/background.webp') }}") no-repeat center center fixed;
-            background-size: cover; /* Full-screen background */
-            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #1e293b;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #2563eb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin: 0;
         }
         .overlay {
-            background: rgba(255, 255, 255, 0.9); /* White background with opacity */
-            padding: 60px;
-            border-radius: 15px;
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 20px;
             text-align: center;
-            max-width: 600px;
-            margin: 100px auto; /* Centered vertically and horizontally */
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+            max-width: 580px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
         }
-        .logo {
-            height: 80px; /* Increased logo size */
-            margin-bottom: 30px;
+        .btn-btcs-primary {
+            background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%);
+            color: white !important;
+            border-radius: 10px;
+            padding: 14px 32px;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            margin: 8px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
         }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: #007bff;
+        .btn-btcs-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
         }
-        p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            color: #555;
+        .btn-btcs-outline {
+            background: transparent;
+            color: #1e1b4b !important;
+            border: 2px solid #1e1b4b;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            margin: 8px;
+            display: inline-block;
         }
-        .btn-custom {
-            background: linear-gradient(45deg, #007bff, #0056b3); /* Gradient background */
-            color: white;
-            border-radius: 25px; /* Rounded edges */
-            padding: 12px 30px; /* Larger padding for better click area */
-            text-decoration: none;
-            transition: background 0.3s, transform 0.3s, box-shadow 0.3s; /* Added box-shadow transition */
-            margin: 5px; /* Add margin between buttons */
-            border: none; /* No border for a cleaner look */
-            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.5); /* Subtle shadow effect */
-        }
-        .btn-custom:hover {
-            background: linear-gradient(45deg, #0056b3, #004085); /* Darker gradient on hover */
-            transform: translateY(-2px); /* Slight lift effect on hover */
-            box-shadow: 0 4px 20px rgba(0, 123, 255, 0.5); /* Increased shadow on hover */
+        .btn-btcs-outline:hover {
+            background: #1e1b4b;
+            color: #ffffff !important;
+            transform: translateY(-2px);
         }
     </style>
 </head>
 <body>
 
     <div class="overlay">
-        <img src="{{ asset('images/logo.jpg') }}" alt="Company Logo" class="logo"> <!-- Replace with your logo URL -->
-        <h2>WELCOME</h2>
-        <p>Expert guidance for your educational journey abroad. International Business College Manchester.</p>
-        <a href="{{ route('login') }}" class="btn btn-custom">Login</a>
-        <a href="{{ route('register') }}" class="btn btn-custom">Register</a>
+        <!-- BTCS Text Badge Logo -->
+        <div class="d-inline-flex align-items-center bg-dark text-white px-4 py-3 rounded-lg shadow-sm mb-4">
+            <span class="badge badge-light text-dark font-weight-bold p-2 mr-3" style="font-size: 22px; border-radius: 8px;">BTCS</span>
+            <div class="text-left">
+                <h4 class="font-weight-bold text-white mb-0" style="letter-spacing: 0.5px;">BTCS Portal</h4>
+                <small class="text-white-50" style="font-size: 11px; display: block; line-height: 1.2;">Bubere Technology Consulting Services</small>
+            </div>
+        </div>
+
+        <h2 class="font-weight-bold text-dark mb-2">Welcome to BTCS Portal</h2>
+        <p class="text-muted mb-4">Global Education & Technology Consulting Solutions. Seamless Loan Processing & University Admissions Management.</p>
+
+        <div>
+            <a href="{{ route('login') }}" class="btn-btcs-primary">Login to Portal &rarr;</a>
+            <a href="{{ route('register') }}" class="btn-btcs-outline">Register Account</a>
+        </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>

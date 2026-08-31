@@ -48,7 +48,7 @@
                                     <tr>
                                         <td>
                                             <h5 class="mb-1 font-weight-bold">{{ $d->loanApplication->firstname }} {{ $d->loanApplication->surname }}</h5>
-                                            <div class="text-muted small">App No: SOEIBC0000{{ $d->loanApplication->id }}</div>
+                                            <div class="text-muted small">App No: BTCS0000{{ $d->loanApplication->id }}</div>
                                         </td>
                                         <td><strong>{{ $d->tranche_name }}</strong></td>
                                         <td><h4 class="text-success font-weight-bold mb-0">£{{ number_format($d->amount, 2) }}</h4></td>

@@ -23,7 +23,7 @@ class LoanApplicationSeeder extends Seeder
                 'preferred_name' => 'Kiran',
                 'dob' => '1996-01-10',  // Format YYYY-MM-DD for date
                 'sex' => 'Male',
-                'application_source' => 'Skillsoft Overseas Education',
+                'application_source' => 'Bubere Technology Consulting Services (BTCS)',
                 'how_hear' => 'Agent',
                 'manchester' => 'Manchester',  // Added field
                 'last_school' => 'ABC High School',  // Added field

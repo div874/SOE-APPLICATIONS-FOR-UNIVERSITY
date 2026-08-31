@@ -48,7 +48,7 @@
                                 @forelse($applications as $app)
                                     <tr>
                                         <td>
-                                            <strong>SOEIBC0000{{ $app->id }}</strong>
+                                            <strong>BTCS0000{{ $app->id }}</strong>
                                         </td>
                                         <td>
                                             <h5 class="mb-1 font-weight-bold">{{ $app->firstname }} {{ $app->surname }}</h5>

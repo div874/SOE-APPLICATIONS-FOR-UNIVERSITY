@@ -1,9 +1,12 @@
 <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
-    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-        <a class="navbar-brand brand-logo mr-10" href="{{ url('/home') }}"><img
-                src="{{ asset('images/logo.jpg') }}" class="mr-2" alt="logo" /></a>
-        <a class="navbar-brand brand-logo-mini" href="index.html"><img
-                src="{{ asset('images/logo.jpg') }}" alt="logo" /></a>
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start px-3">
+        <a class="btcs-brand-logo py-2 text-decoration-none" href="{{ url('/home') }}">
+            <span class="badge-btcs">BTCS</span>
+            <div class="d-none d-sm-block text-left">
+                <div style="line-height: 1.1; color: #ffffff;">BTCS Portal</div>
+                <small class="btcs-brand-sub">Bubere Technology Consulting Services</small>
+            </div>
+        </a>
     </div>
     <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
         <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -169,11 +172,10 @@
             <br> <br> <br> <br> <br> <br> <br> <br> 
 
 
-            <li class="nav-item" style="background:#1977b4;">
-                <a class="nav-link" href="mailto:info@skillsoftoverseas.com">
-                    <span class="menu-title" style="color:#ffffff; line-height:20px;"><b></b>Questions/Issues?</b> <br>
-                        We’re happy to help <br>resolve any
-                        issues <br>you might have. <br>Please mail us on <br>info@skillsoftoverseas.com</span>
+            <li class="nav-item rounded p-3 text-white" style="background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%); margin: 15px;">
+                <a class="text-white text-decoration-none" href="mailto:info@btcs.com">
+                    <h6 class="font-weight-bold mb-1 text-white"><i class="ti-headphone-alt mr-1"></i> BTCS Support</h6>
+                    <small style="color: rgba(255,255,255,0.85); line-height: 1.4; display: block;">Questions or issues? We're happy to assist you.<br>Email: <strong>info@btcs.com</strong></small>
                 </a>
             </li>
             <hr>

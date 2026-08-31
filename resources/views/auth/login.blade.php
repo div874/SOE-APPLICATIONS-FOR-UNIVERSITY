@@ -2,23 +2,39 @@
 <html lang="en">
 
 <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>SOEIBC - Portal Login</title>
-    <!-- plugins:css -->
+    <title>BTCS - Portal Login</title>
     <link rel="stylesheet" href="{{ asset('vendors/feather/feather.css') }}">
     <link rel="stylesheet" href="{{ asset('vendors/ti-icons/css/themify-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('vendors/css/vendor.bundle.base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vertical-layout-light/style.css') }}">
     <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
     <style>
+        body {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #2563eb 100%);
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .auth-card {
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            background: #ffffff;
+        }
+        .btn-primary-btcs {
+            background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%) !important;
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
         .role-btn-group .btn {
-            font-size: 12px;
-            padding: 8px 10px;
+            font-size: 11px;
+            padding: 8px 4px;
             margin-bottom: 5px;
-            border-radius: 6px;
-            font-weight: 600;
+            border-radius: 8px;
+            font-weight: 700;
         }
     </style>
 </head>
@@ -26,18 +42,27 @@
 <body>
     <div class="container-scroller">
         <div class="container-fluid page-body-wrapper full-page-wrapper">
-            <div class="content-wrapper d-flex align-items-center auth px-0">
+            <div class="content-wrapper d-flex align-items-center auth px-0 bg-transparent">
                 <div class="row w-100 mx-0">
                     <div class="col-lg-5 mx-auto">
-                        <div class="auth-form-light text-left py-5 px-4 px-sm-5 shadow-sm rounded">
-                            <div class="brand-logo text-center">
-                                <img src="{{ asset('images/logo.jpg') }}" alt="logo" style="width:180px;">
+                        <div class="auth-card text-left py-5 px-4 px-sm-5">
+                            
+                            <!-- BTCS Text Logo Badge -->
+                            <div class="brand-logo text-center mb-4">
+                                <div class="d-inline-flex align-items-center bg-dark text-white px-3 py-2 rounded-lg shadow-sm">
+                                    <span class="badge badge-light text-dark font-weight-bold p-2 mr-2" style="font-size: 16px; border-radius: 6px;">BTCS</span>
+                                    <div class="text-left">
+                                        <h5 class="font-weight-bold text-white mb-0" style="letter-spacing: 0.5px;">BTCS Portal</h5>
+                                        <small class="text-white-50" style="font-size: 9px; display: block; line-height: 1;">Bubere Technology Consulting Services</small>
+                                    </div>
+                                </div>
                             </div>
-                            <h4 class="font-weight-bold">Welcome to SOEIBC Portal</h4>
-                            <h6 class="font-weight-light text-muted mb-4">Select your role or enter credentials to log in.</h6>
+
+                            <h4 class="font-weight-bold text-dark text-center mb-1">Welcome to BTCS Portal</h4>
+                            <p class="text-muted text-center small mb-4">Select your role or enter credentials to sign in.</p>
 
                             <!-- Quick Role Selector Buttons -->
-                            <div class="mb-4">
+                            <div class="mb-4 bg-light p-3 rounded">
                                 <label class="font-weight-bold small text-uppercase text-muted d-block mb-2">Quick Role Login Demo:</label>
                                 <div class="row role-btn-group">
                                     <div class="col-6 col-md-3 px-1">
@@ -67,7 +92,7 @@
                                 @csrf
 
                                 <div class="form-group">
-                                    <label class="small font-weight-bold">Email Address</label>
+                                    <label class="small font-weight-bold text-dark">Email Address</label>
                                     <input id="exampleInputEmail1" type="email" placeholder="Enter Email"
                                         class="form-control form-control-lg @error('email') is-invalid @enderror"
                                         name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
@@ -80,7 +105,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="small font-weight-bold">Password</label>
+                                    <label class="small font-weight-bold text-dark">Password</label>
                                     <input id="exampleInputPassword1" type="password" placeholder="Enter Password"
                                         class="form-control form-control-lg @error('password') is-invalid @enderror"
                                         name="password" required autocomplete="current-password">
@@ -93,8 +118,8 @@
                                 </div>
 
                                 <div class="mt-4">
-                                    <button type="submit" class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn">
-                                        {{ __('LOG IN TO PORTAL') }}
+                                    <button type="submit" class="btn btn-block btn-primary-btcs btn-lg py-3">
+                                        LOG IN TO BTCS PORTAL &rarr;
                                     </button>
                                 </div>
 
@@ -107,7 +132,7 @@
                                     </div>
 
                                     @if (Route::has('password.request'))
-                                        <a class="auth-link text-black small" href="{{ route('password.request') }}">
+                                        <a class="auth-link text-primary small font-weight-bold" href="{{ route('password.request') }}">
                                             Forgot Password?
                                         </a>
                                     @endif

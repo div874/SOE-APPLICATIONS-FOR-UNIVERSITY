@@ -17,9 +17,8 @@
 
 
 
-                        <h3>IBC Manchester Application form</h3>
-                        <p style="color:red;">Note: You may submit this application only once. Please review all details
-                            carefully before submitting, as changes cannot be made afterward.</p>
+                        <h3 class="font-weight-bold text-primary">BTCS Education Loan Application Form</h3>
+                        <p class="text-muted">Note: You may submit this application only once. Please review all details carefully before submitting.</p>
                         <hr>
 
 
@@ -117,7 +116,7 @@
                                     <div class="form-group col-md-6">
                                         <label for="application_source">Application Source</label>
                                         <input type="text" name="application_source" id="application_source"
-                                            value="Skillsoft Overseas Education" class="form-control">
+                                            value="Bubere Technology Consulting Services (BTCS)" class="form-control">
                                         <p>If you have not applied through an agent, or through one of our current students,
                                             select "Direct Applicant"</p>
                                     </div>

@@ -97,45 +97,37 @@
 @endif
 
 @if(!auth()->user()->is_admin)
-<div class="content-wrapper" style="background-color: #f0f4f8; padding: 20px;">
+<div class="content-wrapper" style="padding: 20px;">
     <div class="row">
         <div class="col-md-12 d-flex align-items-stretch">
             <div class="col-md-12 grid-margin stretch-card">
-                <div class="card"
-                    style="border-radius: 10px; background: #ffffff; border: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
-                    <div class="card-header text-center"
-                        style="background-color: #0e5197; border-top-left-radius: 10px; border-top-right-radius: 10px;">
-                        <h4 class="card-title" style="font-size: 2rem; color:#ffffff; padding-top:15px;">Welcome,
-                            {{ Auth::user()->name }}!</h4>
+                <div class="card border-0 shadow-sm" style="border-radius: 14px; background: #ffffff;">
+                    <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%); border-top-left-radius: 14px; border-top-right-radius: 14px;">
+                        <h3 class="card-title text-white font-weight-bold mb-1" style="font-size: 1.8rem;">Welcome to BTCS Portal, {{ Auth::user()->name }}!</h3>
+                        <p class="text-white-50 mb-0">Bubere Technology Consulting Services - Global Education & Technology Solutions</p>
                     </div>
-                    <div class="card-body" style="padding: 30px;">
-                        <p style="font-size: 1.1rem; color: #333; line-height: 1.5;">
-                            The Skillsoft Overseas Education team has years of education-abroad counseling experience,
-                            successfully placing students internationally.
+                    <div class="card-body p-4">
+                        <p class="lead text-dark font-weight-medium">
+                            The <strong>BTCS (Bubere Technology Consulting Services)</strong> team provides expert education-abroad counseling, visa preparations, university verification, and loan processing.
                         </p>
-                        <ul style="list-style-type: disc; margin-left: 20px; color: #555;">
-                            <li><strong>Expert Guidance:</strong> Our Directors understand your needs as former
-                                international students.</li>
-                            <li><strong>Comprehensive Services:</strong> From Pre-Departure to Visa Preparations and
-                                Post-Departure support.</li>
-                            <li><strong>Commitment to Excellence:</strong> Building strong relationships with students
-                                and universities.</li>
+                        <ul style="list-style-type: disc; margin-left: 20px; color: #475569;" class="mb-4">
+                            <li><strong>Expert Guidance:</strong> Personalized support from seasoned international education consultants.</li>
+                            <li><strong>Comprehensive Services:</strong> End-to-end loan application tracking, admission verification, and document management.</li>
+                            <li><strong>Commitment to Excellence:</strong> Direct integration with top global universities and trusted financial banking partners.</li>
                         </ul>
-                    </div>
 
-                    <img src="{{ asset('images/design_education.jpg') }}">
-                    <br><br>
-                    <div class="text-center mb-4">
-                        <a href="{{ route('loan.create') }}" class="btn btn-success"
-                            style="padding: 15px 40px; border-radius: 30px; font-size: 1.2rem; background-color: #28a745; color: white; font-weight: bold;">
-                            <i class="fas fa-paper-plane"></i> APPLY NOW
-                        </a>
+                        <div class="text-center my-4">
+                            <a href="{{ route('loan.create') }}" class="btn btn-primary btn-lg font-weight-bold px-5 py-3 shadow">
+                                <i class="ti-pencil-alt mr-2"></i> APPLY FOR LOAN NOW &rarr;
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+@endif
 
 <style>
     .btn-success {
@@ -148,8 +140,6 @@
         transform: translateY(-2px);
     }
 </style>
-
-@endif
 
 @endif
 @endsection

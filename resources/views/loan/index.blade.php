@@ -71,7 +71,7 @@
                 <div class="row">
                     <div class="col-md-3 mb-2">
                         <small class="text-muted d-block">Application No.</small>
-                        <strong class="text-dark">SOEIBC0000{{ $app->id }}</strong>
+                        <strong class="text-dark">BTCS0000{{ $app->id }}</strong>
                     </div>
                     <div class="col-md-3 mb-2">
                         <small class="text-muted d-block">Target University</small>
@@ -164,7 +164,7 @@
                                 @forelse($applications as $application)
                                 <tr>
                                     <td>
-                                        <span class="font-weight-bold">SOEIBC0000{{ $application->id }}</span>
+                                        <span class="font-weight-bold">BTCS0000{{ $application->id }}</span>
                                     </td>
 
                                     <td>
