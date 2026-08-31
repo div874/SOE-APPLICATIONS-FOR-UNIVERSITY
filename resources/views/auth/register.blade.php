@@ -71,29 +71,7 @@
                                     @enderror
                                 </div>
 
-                                <div class="form-group">
-                                    <label class="small font-weight-bold">Associated University</label>
-                                    <select id="university" class="form-control form-control-lg @error('university') is-invalid @enderror" name="university" required style="color: #495057;">
-                                        <option value="" disabled {{ old('university') ? '' : 'selected' }}>Select University</option>
-                                        <option value="IBC Manchester" {{ old('university') == 'IBC Manchester' ? 'selected' : '' }}>IBC Manchester</option>
-                                        <option value="University 1" {{ old('university') == 'University 1' ? 'selected' : '' }}>University 1</option>
-                                        <option value="University 2" {{ old('university') == 'University 2' ? 'selected' : '' }}>University 2</option>
-                                        <option value="University 3" {{ old('university') == 'University 3' ? 'selected' : '' }}>University 3</option>
-                                        <option value="University 4" {{ old('university') == 'University 4' ? 'selected' : '' }}>University 4</option>
-                                        <option value="University 5" {{ old('university') == 'University 5' ? 'selected' : '' }}>University 5</option>
-                                        <option value="University 6" {{ old('university') == 'University 6' ? 'selected' : '' }}>University 6</option>
-                                        <option value="University 7" {{ old('university') == 'University 7' ? 'selected' : '' }}>University 7</option>
-                                        <option value="University 8" {{ old('university') == 'University 8' ? 'selected' : '' }}>University 8</option>
-                                        <option value="University 9" {{ old('university') == 'University 9' ? 'selected' : '' }}>University 9</option>
-                                        <option value="University 10" {{ old('university') == 'University 10' ? 'selected' : '' }}>University 10</option>
-                                    </select>
 
-                                    @error('university')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
 
                                 <div class="form-group">
                                     <label class="small font-weight-bold">Password</label>

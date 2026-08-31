@@ -18,9 +18,12 @@ class UniversityController extends Controller
         // Get university name assigned to logged in rep or default to IBC Manchester
         $universityName = $user->university ?? 'IBC Manchester';
 
-        // Retrieve all applications where student selected this university
-        $applications = LoanApplication::whereHas('user', function ($query) use ($universityName) {
-            $query->where('university', $universityName);
+        // Retrieve all applications submitted to this university
+        $applications = LoanApplication::where(function ($query) use ($universityName) {
+            $query->where('university', $universityName)
+                  ->orWhereHas('user', function ($q) use ($universityName) {
+                      $q->where('university', $universityName);
+                  });
         })->with('user', 'disbursements')->orderBy('created_at', 'desc')->get();
 
         return view('university.dashboard', compact('applications', 'universityName'));

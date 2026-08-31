@@ -61,6 +61,34 @@
             </div>
         </div>
 
+        <!-- Submitted Form Summary Card for Student -->
+        <div class="card mb-4 border-info shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="font-weight-bold text-info mb-0"><i class="ti-file mr-2"></i>Submitted Application Summary</h4>
+                    <a href="{{ route('loan.show', $app->id) }}" target="_blank" class="btn btn-outline-info btn-sm">View Full 7-Page Application &rarr;</a>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <small class="text-muted d-block">Application No.</small>
+                        <strong class="text-dark">SOEIBC0000{{ $app->id }}</strong>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <small class="text-muted d-block">Target University</small>
+                        <strong class="text-primary"><i class="ti-location-pin"></i> {{ $app->university ?? $app->user->university ?? 'IBC Manchester' }}</strong>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <small class="text-muted d-block">Course Applied</small>
+                        <strong class="text-dark">{{ $app->course }}</strong>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <small class="text-muted d-block">Date Submitted</small>
+                        <strong class="text-dark">{{ $app->created_at->format('d M Y, h:i A') }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Student Offer Acceptance Card -->
         @if($app->offer_status === 'Offered')
             <div class="card mb-4 border-success shadow">
@@ -147,7 +175,7 @@
 
                                     <td>
                                         <strong>{{ $application->course }}</strong>
-                                        <div class="text-info small mt-1"><i class="ti-location-pin"></i> {{ $application->user->university ?? 'IBC Manchester' }}</div>
+                                        <div class="text-info small mt-1"><i class="ti-location-pin"></i> {{ $application->university ?? $application->user->university ?? 'IBC Manchester' }}</div>
                                         <div class="text-muted small mt-1">Applied: {{ $application->created_at->format('d-m-Y h:i A') }}</div>
                                     </td>
 

@@ -56,6 +56,7 @@ class LoanApplicationController extends Controller
             'term_time_address' => 'nullable',
             'course' => 'required',
             'course_start' => 'nullable',
+            'university' => 'required|string',
             'country_birth' => 'required',
             'nationality' => 'required',
             'dual_nationality' => 'nullable',

@@ -33,6 +33,7 @@ class LoanApplication extends Model
         'term_time_address',  // Added field
         'course',  // Added field
         'course_start',  // Added field
+        'university',    // Target University for this application
         'country_birth',  // Added field
         'nationality',  // Added field
         'dual_nationality',  // Added field

@@ -39,8 +39,28 @@
                             @csrf
 
                             <div class="form-step">
-                                <h4 class="mb-3" style="padding:10px; background:#ededed; color:#000000;">Personal
-                                    Information</h4>
+                                <h4 class="mb-3" style="padding:10px; background:#ededed; color:#000000;">Personal Information & Target University</h4>
+
+                                <div class="form-row mb-3">
+                                    <div class="form-group col-md-12">
+                                        <label for="university" class="font-weight-bold text-primary">Target University for Loan Application</label>
+                                        <select name="university" id="university" class="form-control" required style="color: #495057;">
+                                            <option value="" disabled selected>Select Target University</option>
+                                            <option value="IBC Manchester">IBC Manchester</option>
+                                            <option value="University 1">University 1</option>
+                                            <option value="University 2">University 2</option>
+                                            <option value="University 3">University 3</option>
+                                            <option value="University 4">University 4</option>
+                                            <option value="University 5">University 5</option>
+                                            <option value="University 6">University 6</option>
+                                            <option value="University 7">University 7</option>
+                                            <option value="University 8">University 8</option>
+                                            <option value="University 9">University 9</option>
+                                            <option value="University 10">University 10</option>
+                                        </select>
+                                        <p class="text-muted small">Select the university institution you are applying to for this loan application.</p>
+                                    </div>
+                                </div>
                                 <div class="form-row mb-3">
                                     <div class="form-group col-md-2">
                                         <label for="title">Title</label>

@@ -22,7 +22,7 @@ class RegisterController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'university' => 'required|string',
+            'university' => 'nullable|string',
             'role' => 'nullable|string|in:student,university,bank',
             'password' => 'required|string|min:6|confirmed',
         ]);
@@ -30,7 +30,7 @@ class RegisterController extends Controller
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
-            'university' => $validated['university'],
+            'university' => $validated['university'] ?? 'IBC Manchester',
             'role' => $validated['role'] ?? 'student',
             'password' => Hash::make($validated['password']),
         ]);
