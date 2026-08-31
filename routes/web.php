@@ -1,0 +1,72 @@
+<?php
+
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LoanApplicationController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\DocumentController;
+use App\Models\LoanApplication;
+
+
+// Default welcome route
+Route::get('/', function () {
+    return view('welcome'); });
+
+// Login Routes
+Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('login', [LoginController::class, 'login']);
+
+// Registration Routes
+Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('register', [RegisterController::class, 'register']);
+
+// Home route for authenticated users
+Route::get('/home', [HomeController::class, 'index'])->middleware('auth')->name('home');
+
+// Logout route
+Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+
+
+Route::group(['middleware' => 'auth'], function () {
+    // Loan Routes for Admin and Student
+    Route::get('/application', [LoanApplicationController::class, 'index'])->name('loan.index'); // Show all applications for both Admin and Student
+    Route::get('/application/create', [LoanApplicationController::class, 'create'])->name('loan.create'); // Show form to create a new application
+    Route::post('/application', [LoanApplicationController::class, 'store'])->name('loan.store'); // Submit the loan application
+    Route::get('/application/{id}', [LoanApplicationController::class, 'show'])->name('loan.show'); // Show loan application details
+    Route::put('/application/{loan}', [LoanApplicationController::class, 'update'])->name('loan.update'); // Update loan application status
+    Route::get('/email-preview', function () {
+        // Fetch the latest application from the database
+        $application = LoanApplication::latest()->first();
+
+        if (!$application) {
+            return "No loan application found in the database.";
+        }
+
+        // Prepare the data for the email template
+        $applicationData = [
+            'id' => $application->id,
+            'title' => $application->title ?? 'N/A',
+            'firstname' => $application->firstname ?? 'N/A',
+            'surname' => $application->surname ?? 'N/A',
+            'course' => $application->course ?? 'N/A',
+            'email' => $application->email ?? 'N/A',
+            'mobile' => $application->mobile ?? 'N/A',
+        ];
+
+        // Render the email template with the application data
+        return view('emails.loan_application_submitted', ['applicationData' => $applicationData]);
+    });
+
+    Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
+    Route::post('/documents/upload', [DocumentController::class, 'upload'])->name('documents.upload');
+    Route::get('/documents/view/{id}', [DocumentController::class, 'view'])->name('documents.view');
+    Route::delete('/documents/delete/{id}', [DocumentController::class, 'delete'])->name('documents.delete');
+    // routes/web.php
+    Route::get('/admin/documents/application/{applicationId}', [DocumentController::class, 'showUserDocumentsForAdmin'])->name('documents.admin.user');
+
+
+});
+
+

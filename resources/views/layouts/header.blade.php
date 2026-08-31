@@ -1,0 +1,139 @@
+<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo mr-10" href="{{ url('/home') }}"><img
+                src="{{ asset('public/images/logo.jpg') }}" class="mr-2" alt="logo" /></a>
+        <a class="navbar-brand brand-logo-mini" href="index.html"><img
+                src="{{ asset('public/images/logo.jpg') }}" alt="logo" /></a>
+    </div>
+    <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+            <span class="icon-menu"></span>
+        </button>
+        <ul class="navbar-nav mr-lg-2">
+            <li class="nav-item nav-search d-none d-lg-block">
+                <div class="input-group">
+                    <div class="input-group-prepend hover-cursor" id="navbar-search-icon">
+                        <span class="input-group-text" id="search">
+                            <i class="icon-search"></i>
+                        </span>
+                    </div>
+                    <input type="text" class="form-control" id="navbar-search-input" placeholder="Search now"
+                        aria-label="search" aria-describedby="search">
+                </div>
+            </li>
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                <i class="icon-head menu-icon"> {{ Auth::user()->name }}</i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+                    <!-- <a class="dropdown-item">
+                        <i class="icon-head menu-icon"></i>
+                        My Profile
+                    </a> -->
+                    
+                    <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                        @csrf
+                        <button href="{{ route('logout') }}" type="submit" class="dropdown-item">
+                            <i class="ti-power-off text-primary"></i>
+                            Logout
+                        </button>
+
+                        </form>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+<!-- partial -->
+<div class="container-fluid page-body-wrapper">
+    <!-- partial:partials/_sidebar.html -->
+    <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+        @if(!auth()->user()->is_admin)
+        <li class="nav-item">
+                <a class="nav-link" href="{{ url('/home') }}">
+                   <i class="icon-grid menu-icon"></i>
+                    <span class="menu-title">Home</span>
+                </a>
+            </li>
+@endif
+             @if(auth()->user()->is_admin) 
+             
+             <li class="nav-item">
+                <a class="nav-link" href="{{ url('/home') }}">
+                    <i class="icon-grid menu-icon"></i>
+                    <span class="menu-title">Dashboard</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('loan.index') }}">
+                <i class="icon-layout menu-icon"></i>
+                    <span class="menu-title">All Application</span>
+                </a>
+            </li>
+
+          
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('loan.create') }}">
+                    <i class="icon-paper menu-icon"></i>
+                    <span class="menu-title">Application Form</span>
+                </a>
+            </li>
+
+            @endif
+
+            @if(!auth()->user()->is_admin)
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('loan.create') }}">
+                    <i class="icon-paper menu-icon"></i>
+                    <span class="menu-title">Application Form</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('documents.index') }}">
+                    <i class="icon-upload menu-icon menu-icon"></i>
+                    <span class="menu-title">Documents Upload</span>
+                </a>
+            </li>
+
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('loan.index') }}">
+                    <i class="icon-head menu-icon"></i>
+                    <span class="menu-title">My Application</span>
+                </a>
+            </li>
+@endif
+            <br> <br> <br> <br> <br> <br> <br> <br> 
+
+
+            <li class="nav-item" style="background:#1977b4;">
+                <a class="nav-link" href="mailto:info@skillsoftoverseas.com">
+                    <span class="menu-title" style="color:#ffffff; line-height:20px;"><b></b>Questions/Issues?</b> <br>
+                        We’re happy to help <br>resolve any
+                        issues <br>you might have. <br>Please mail us on <br>info@skillsoftoverseas.com</span>
+                </a>
+            </li>
+            <hr>
+            <li class="nav-item">
+                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                    @csrf
+                    <button type="submit" class="nav-link" href="{{ route('logout') }}">
+                        <i class="ti-power-off menu-icon"></i>
+                        <span class="menu-title">LOGOUT</span>
+                    </button>
+
+                </form>
+
+                @guest
+                    <a href="{{ route('login') }}">Login</a>
+                @endguest
+            </li>
+        </ul>
+    </nav>

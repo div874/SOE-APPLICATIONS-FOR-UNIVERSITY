@@ -1,0 +1,223 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\LoanApplication;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
+
+
+class LoanApplicationController extends Controller
+{
+    // Show form to create a loan application
+    public function create()
+    {
+        // Check if a loan application already exists for this user
+        $existingApplication = LoanApplication::where('user_id', Auth::id())->exists();
+
+        if ($existingApplication) {
+            // Redirect with a message indicating that the application already exists
+            return redirect()->back()->with('message', 'You have already submitted an application.');
+        }
+
+        // Show the form if no application exists
+        return view('loan.create');
+    }
+
+    // Store a new loan application
+    public function store(Request $request)
+    {
+        // Validate the incoming request data
+        $validated = $request->validate([
+            'title' => 'required',
+            'firstname' => 'required',
+            'surname' => 'required',
+            'previous_surname' => 'nullable',
+            'preferred_name' => 'required',
+            'dob' => 'required|date',
+            'sex' => 'required',
+            'application_source' => 'nullable',
+            'how_hear' => 'required',
+            'manchester' => 'required',
+            'last_school' => 'nullable',
+            'house_no' => 'required',
+            'street' => 'required',
+            'town_city' => 'required',
+            'post_code' => 'required',
+            'country' => 'required',
+            'email' => 'required|email',
+            'mobile' => 'required',
+            'phone' => 'nullable',
+            'term_time_address' => 'nullable',
+            'course' => 'required',
+            'course_start' => 'nullable',
+            'country_birth' => 'required',
+            'nationality' => 'required',
+            'dual_nationality' => 'nullable',
+            'dateofentry' => 'nullable',
+            'reside' => 'nullable',
+            'current_passport' => 'required',
+            'first_degree' => 'nullable',
+            'gcses' => 'nullable',
+            'english_language' => 'nullable',
+            'last_attended' => 'nullable',
+            'attend_street' => 'nullable',
+            'attend_city' => 'nullable',
+            'attend_country' => 'nullable',
+            'attend_postcode' => 'nullable',
+            'qualification' => 'required',
+            'awarding' => 'required',
+            'subject' => 'required',
+            'grade' => 'required',
+            'qualif_year' => 'required',
+            'qualification_2' => 'nullable',
+            'awarding_2' => 'nullable',
+            'subject_2' => 'nullable',
+            'grade_2' => 'nullable',
+            'qualif_year_2' => 'nullable',
+            'add_qualif_3' => 'nullable',
+            'ref_title' => 'nullable',
+            'ref_firstname' => 'nullable',
+            'ref_surname' => 'nullable',
+            'ref_email' => 'nullable|email',
+            'ref_phone' => 'nullable',
+            'ref_position' => 'nullable',
+            'ref_role' => 'nullable',
+            'ref_other' => 'nullable',
+            'hard_disability' => 'nullable',
+            'disabled_allowance' => 'nullable',
+            'tution_fees_from' => 'nullable',
+            'working' => 'nullable',
+            'last_college' => 'nullable',
+            'ethnicity' => 'nullable',
+            'country_residence' => 'nullable',
+            'been_care' => 'nullable',
+            'signature' => 'required',
+            'today_date' => 'required|date',
+        ]);
+
+
+        // Check if a loan application already exists for this user
+        $existingApplication = LoanApplication::where('user_id', Auth::id())->exists();
+
+        if ($existingApplication) {
+            // If an application already exists, return an error response or redirect
+            return response()->json(['error' => 'You have already submitted an application and cannot submit another.'], 409);
+        }
+
+        // Create the new loan application
+        $loanApplication = LoanApplication::create(array_merge($validated, [
+            'user_id' => Auth::id(),
+            'status' => 'pending',
+        ]));
+
+        // Add the application ID to the email data
+        $emailData = $validated;
+        $emailData['id'] = $loanApplication->id;
+
+        // Send the confirmation email to the applicant
+        Mail::to($validated['email'])->send(new \App\Mail\LoanApplicationSubmittedMail($emailData));
+        Mail::to('soeapplicationsall@gmail.com')->send(new \App\Mail\LoanApplicationSubmittedMail($emailData));
+
+        // Return a success response
+        return response()->json([
+            'message' => 'Loan application submitted successfully!',
+            'application_id' => $loanApplication->id
+        ]);
+    }
+
+
+// Display all applications based on the user's role
+public function index()
+{
+    if (auth()->user()->is_admin) {
+        // Admin sees all applications, sorted by latest first
+        $applications = LoanApplication::with('user')->orderBy('created_at', 'desc')->get();
+    } else {
+        // Students see only their own applications, sorted by latest first
+        $applications = LoanApplication::where('user_id', auth()->id())
+            ->with('user')
+            ->orderBy('created_at', 'desc')
+            ->get();
+    }
+
+    return view('loan.index', compact('applications'));
+}
+
+
+    // Update the loan application status
+    public function update(Request $request, LoanApplication $loan)
+    {
+        $request->validate([
+            'status' => 'required|in:Application Received,Initial Screening,Pending Student Documentation,Submitted to Loan Provider,Awaiting Provider Feedback,In Negotiation,Pending Final Documentation,Approved,Disbursement in Progress,Completed - Closed by Provider,Application Withdrawn by Student,Rejected,Inactive'
+        ]);
+
+        $loan->update(['status' => $request->status]);
+
+        return redirect()->route('loan.index')->with('success', 'Status updated!');
+    }
+
+
+
+
+    // Show details of a loan application
+    public function show($id)
+    {
+        $application = LoanApplication::with('user')->findOrFail($id);
+        return view('loan.show', compact('application'));
+    }
+
+
+
+    // Download the loan application as a PDF
+    public function downloadPdf(Request $request, $id)
+    {
+        // Find the loan application by ID
+        $application = LoanApplication::findOrFail($id);
+
+        // Initialize DomPDF instance
+        $dompdf = new Dompdf();
+
+        // Set options (optional)
+        $options = new Options();
+        $options->set('isHtml5ParserEnabled', true);
+        $options->set('isPhpEnabled', true);
+        $dompdf->setOptions($options);
+
+        // Get the HTML content for the PDF (loan.show view)
+        $pdfContent = view('loan.show', compact('application'))->render();
+
+        // Use a DOM parser to extract the specific div content (if needed)
+        $dom = new \DOMDocument();
+        libxml_use_internal_errors(true); // Suppress warnings for malformed HTML (Blade syntax)
+        $dom->loadHTML('<?xml encoding="UTF-8">' . $pdfContent); // Load the HTML content
+
+        // Extract content of <div id="download-form">...</div> (optional)
+        $xpath = new \DOMXPath($dom);
+        $downloadFormContent = $xpath->query('//div[@id="download-form"]')->item(0);
+
+        if ($downloadFormContent) {
+            // Extract the HTML content inside the div
+            $pdfContent = $dom->saveHTML($downloadFormContent);
+        } else {
+            return response()->json(['error' => 'Download content not found.'], 404);
+        }
+
+        // Load the extracted HTML to DomPDF
+        $dompdf->loadHtml($pdfContent);
+
+        // Set Paper Size (A4 by default)
+        $dompdf->setPaper('Letter', 'portrait');
+
+        // Render the PDF (first pass)
+        $dompdf->render();
+
+        // Output the PDF to the browser for download
+        return $dompdf->stream('application_details_SOEIBC0000' . $application->id . '.pdf');
+    }
+}
