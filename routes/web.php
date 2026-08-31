@@ -33,8 +33,17 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\DisbursementController;
 use App\Http\Controllers\UniversityController;
+use App\Http\Controllers\BankController;
 
 Route::group(['middleware' => 'auth'], function () {
+    // Bank Partner Portal Routes
+    Route::get('/bank/dashboard', [BankController::class, 'dashboard'])->name('bank.dashboard');
+    Route::get('/bank/application/{id}/assessment', [BankController::class, 'assessment'])->name('bank.assessment');
+    Route::post('/bank/application/{id}/assessment', [BankController::class, 'updateAssessment'])->name('bank.updateAssessment');
+    Route::post('/bank/application/{id}/decision', [BankController::class, 'updateDecision'])->name('bank.updateDecision');
+    Route::get('/bank/disbursements', [BankController::class, 'disbursements'])->name('bank.disbursements');
+    Route::post('/bank/disbursement/{id}/release', [BankController::class, 'releaseDisbursement'])->name('bank.releaseDisbursement');
+
     // University Portal Routes
     Route::get('/university/dashboard', [UniversityController::class, 'dashboard'])->name('university.dashboard');
     Route::get('/university/student/{id}', [UniversityController::class, 'studentDetail'])->name('university.student');

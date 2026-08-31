@@ -78,6 +78,24 @@
                         <i class="icon-cog menu-icon"></i>
                         <span class="menu-title">Profile</span>
                     </a>
+            @elseif(auth()->user()->role === 'bank')
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('bank.dashboard') }}">
+                        <i class="icon-columns menu-icon text-warning"></i>
+                        <span class="menu-title font-weight-bold">Bank Portal</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('bank.disbursements') }}">
+                        <i class="icon-bar-graph menu-icon"></i>
+                        <span class="menu-title">Payout Release</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('profile.index') }}">
+                        <i class="icon-cog menu-icon"></i>
+                        <span class="menu-title">Profile</span>
+                    </a>
                 </li>
             @elseif(auth()->user()->is_admin)
                 <li class="nav-item">

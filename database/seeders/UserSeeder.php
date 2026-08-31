@@ -28,6 +28,15 @@ class UserSeeder extends Seeder
             'is_admin' => false,
         ]);
 
+        // Bank Partner User
+        User::create([
+            'name' => 'Barclays Education Bank Partner',
+            'email' => 'bank@example.com',
+            'password' => Hash::make('password123'),
+            'role' => 'bank',
+            'is_admin' => false,
+        ]);
+
         // Student user
         User::create([
             'name' => 'Student User',
