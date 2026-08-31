@@ -32,7 +32,7 @@ class LoanApplicationSeeder extends Seeder
                 'town_city' => 'Manchester',  // Added field
                 'post_code' => 'M1 3HU',  // Added field
                 'country' => 'UK',  // Added field
-                'email' => 'kiran@example.com',  // Ensure unique emails for each user
+                'email' => $user->email,  // Use the user's email
                 'mobile' => '07123456789',  // Added field
                 'phone' => '0161 123 4567',  // Added field
                 'term_time_address' => '456 Another St, Manchester',  // Added field
