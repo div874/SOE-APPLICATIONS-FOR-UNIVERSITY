@@ -28,7 +28,8 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
         }
         .btn-btcs-primary {
-            background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%);
+            background: #1e1b4b !important;
+            background-image: none !important;
             color: white !important;
             border-radius: 10px;
             padding: 14px 32px;
@@ -37,11 +38,11 @@
             transition: all 0.3s ease;
             margin: 8px;
             display: inline-block;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 12px rgba(30, 27, 75, 0.25);
         }
         .btn-btcs-primary:hover {
+            background: #312e81 !important;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
         }
         .btn-btcs-outline {
             background: transparent;

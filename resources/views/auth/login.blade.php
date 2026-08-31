@@ -22,12 +22,16 @@
             background: #ffffff;
         }
         .btn-primary-btcs {
-            background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%) !important;
+            background: #1e1b4b !important;
+            background-image: none !important;
             border: none;
             color: #ffffff;
             font-weight: 700;
             border-radius: 8px;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 4px 12px rgba(30, 27, 75, 0.25);
+        }
+        .btn-primary-btcs:hover {
+            background: #312e81 !important;
         }
         .role-btn-group .btn {
             font-size: 11px;
