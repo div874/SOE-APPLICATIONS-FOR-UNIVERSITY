@@ -1,11 +1,7 @@
 <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
-    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start px-3">
-        <a class="btcs-brand-logo py-2 text-decoration-none" href="{{ url('/home') }}">
-            <span class="badge-btcs">BTCS</span>
-            <div class="d-none d-sm-block text-left">
-                <div style="line-height: 1.1; color: #ffffff;">BTCS Portal</div>
-                <small class="btcs-brand-sub">Bubere Technology Consulting Services</small>
-            </div>
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start px-3 bg-white">
+        <a class="navbar-brand brand-logo py-1 text-decoration-none" href="{{ url('/home') }}">
+            <img src="{{ asset('images/btcs_logo.png') }}" alt="BTCS Logo" style="height: 45px; width: auto; max-width: 220px; object-fit: contain;" />
         </a>
     </div>
     <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
@@ -172,10 +168,10 @@
             <br> <br> <br> <br> <br> <br> <br> <br> 
 
 
-            <li class="nav-item rounded p-3 text-white" style="background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 100%); margin: 15px;">
+            <li class="nav-item rounded p-3 text-white" style="background: #d92323; margin: 15px; box-shadow: 0 4px 12px rgba(217, 35, 35, 0.25);">
                 <a class="text-white text-decoration-none" href="mailto:info@btcs.com">
                     <h6 class="font-weight-bold mb-1 text-white"><i class="ti-headphone-alt mr-1"></i> BTCS Support</h6>
-                    <small style="color: rgba(255,255,255,0.85); line-height: 1.4; display: block;">Questions or issues? We're happy to assist you.<br>Email: <strong>info@btcs.com</strong></small>
+                    <small style="color: rgba(255,255,255,0.9); line-height: 1.4; display: block;">Questions or issues? We're happy to assist you.<br>Email: <strong>info@btcs.com</strong></small>
                 </a>
             </li>
             <hr>

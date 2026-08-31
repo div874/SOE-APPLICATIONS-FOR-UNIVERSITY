@@ -12,26 +12,28 @@
     <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
     <style>
         body {
-            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #2563eb 100%);
+            background: #f8fafc;
             min-height: 100vh;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #2c3345;
         }
         .auth-card {
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             background: #ffffff;
+            border: 1px solid #e2e8f0;
         }
         .btn-primary-btcs {
-            background: #1e1b4b !important;
+            background: #d92323 !important;
             background-image: none !important;
             border: none;
             color: #ffffff;
             font-weight: 700;
             border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(30, 27, 75, 0.25);
+            box-shadow: 0 4px 12px rgba(217, 35, 35, 0.25);
         }
         .btn-primary-btcs:hover {
-            background: #312e81 !important;
+            background: #b91c1c !important;
         }
         .role-btn-group .btn {
             font-size: 11px;
@@ -51,15 +53,9 @@
                     <div class="col-lg-5 mx-auto">
                         <div class="auth-card text-left py-5 px-4 px-sm-5">
                             
-                            <!-- BTCS Text Logo Badge -->
+                            <!-- BTCS Official Logo Image -->
                             <div class="brand-logo text-center mb-4">
-                                <div class="d-inline-flex align-items-center bg-dark text-white px-3 py-2 rounded-lg shadow-sm">
-                                    <span class="badge badge-light text-dark font-weight-bold p-2 mr-2" style="font-size: 16px; border-radius: 6px;">BTCS</span>
-                                    <div class="text-left">
-                                        <h5 class="font-weight-bold text-white mb-0" style="letter-spacing: 0.5px;">BTCS Portal</h5>
-                                        <small class="text-white-50" style="font-size: 9px; display: block; line-height: 1;">Bubere Technology Consulting Services</small>
-                                    </div>
-                                </div>
+                                <img src="{{ asset('images/btcs_logo.png') }}" alt="Bubere Technology Consulting Services Logo" style="max-width: 300px; width: 100%; height: auto;" />
                             </div>
 
                             <h4 class="font-weight-bold text-dark text-center mb-1">Welcome to BTCS Portal</h4>

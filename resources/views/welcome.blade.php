@@ -10,8 +10,8 @@
     <style>
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            color: #1e293b;
-            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #2563eb 100%);
+            color: #2c3345;
+            background: #f8fafc;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -23,12 +23,13 @@
             padding: 50px 40px;
             border-radius: 20px;
             text-align: center;
-            max-width: 580px;
+            max-width: 620px;
             width: 90%;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
         }
         .btn-btcs-primary {
-            background: #1e1b4b !important;
+            background: #d92323 !important;
             background-image: none !important;
             color: white !important;
             border-radius: 10px;
@@ -38,16 +39,16 @@
             transition: all 0.3s ease;
             margin: 8px;
             display: inline-block;
-            box-shadow: 0 4px 12px rgba(30, 27, 75, 0.25);
+            box-shadow: 0 4px 12px rgba(217, 35, 35, 0.25);
         }
         .btn-btcs-primary:hover {
-            background: #312e81 !important;
+            background: #b91c1c !important;
             transform: translateY(-2px);
         }
         .btn-btcs-outline {
             background: transparent;
-            color: #1e1b4b !important;
-            border: 2px solid #1e1b4b;
+            color: #d92323 !important;
+            border: 2px solid #d92323;
             border-radius: 10px;
             padding: 12px 30px;
             font-weight: 700;
@@ -57,7 +58,7 @@
             display: inline-block;
         }
         .btn-btcs-outline:hover {
-            background: #1e1b4b;
+            background: #d92323;
             color: #ffffff !important;
             transform: translateY(-2px);
         }
@@ -66,13 +67,9 @@
 <body>
 
     <div class="overlay">
-        <!-- BTCS Text Badge Logo -->
-        <div class="d-inline-flex align-items-center bg-dark text-white px-4 py-3 rounded-lg shadow-sm mb-4">
-            <span class="badge badge-light text-dark font-weight-bold p-2 mr-3" style="font-size: 22px; border-radius: 8px;">BTCS</span>
-            <div class="text-left">
-                <h4 class="font-weight-bold text-white mb-0" style="letter-spacing: 0.5px;">BTCS Portal</h4>
-                <small class="text-white-50" style="font-size: 11px; display: block; line-height: 1.2;">Bubere Technology Consulting Services</small>
-            </div>
+        <!-- BTCS Official Logo Image -->
+        <div class="brand-logo text-center mb-4">
+            <img src="{{ asset('images/btcs_logo.png') }}" alt="Bubere Technology Consulting Services Logo" style="max-width: 380px; width: 100%; height: auto;" />
         </div>
 
         <h2 class="font-weight-bold text-dark mb-2">Welcome to BTCS Portal</h2>

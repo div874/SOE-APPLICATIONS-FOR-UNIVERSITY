@@ -17,51 +17,26 @@
     <!-- BTCS Modern Theme & Layout Styles -->
     <style>
         :root {
-            --btcs-primary: #1e1b4b;
-            --btcs-accent: #2563eb;
-            --btcs-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #2563eb 100%);
+            --btcs-primary: #d92323;
+            --btcs-slate: #2c3345;
+            --btcs-cyan: #0099db;
             --btcs-bg-light: #f8fafc;
         }
 
         body {
             background-color: var(--btcs-bg-light);
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--btcs-slate);
         }
 
         .navbar {
-            background: var(--btcs-gradient) !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            background: #ffffff !important;
+            border-bottom: 3px solid var(--btcs-primary) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
         }
 
         .navbar .navbar-brand-wrapper {
-            background: transparent !important;
-        }
-
-        .btcs-brand-logo {
-            font-size: 22px;
-            font-weight: 900;
-            color: #ffffff !important;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            text-decoration: none !important;
-        }
-
-        .btcs-brand-logo span.badge-btcs {
-            background: #ffffff;
-            color: #1e1b4b;
-            padding: 3px 10px;
-            border-radius: 8px;
-            margin-right: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-
-        .btcs-brand-sub {
-            font-size: 10px;
-            font-weight: 500;
-            color: rgba(255,255,255,0.75);
-            display: block;
-            margin-top: -2px;
+            background: #ffffff !important;
         }
 
         .card {
@@ -71,7 +46,7 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* Modern Rounded Pill Buttons */
+        /* Solid Color Buttons matching Logo */
         .btn {
             border-radius: 8px !important;
             font-weight: 600 !important;
@@ -81,14 +56,15 @@
         }
 
         .btn-primary {
-            background: #1e1b4b !important;
+            background: #d92323 !important;
             background-image: none !important;
             border: none !important;
-            box-shadow: 0 3px 8px rgba(30, 27, 75, 0.2) !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 10px rgba(217, 35, 35, 0.25) !important;
         }
 
         .btn-primary:hover {
-            background: #312e81 !important;
+            background: #b91c1c !important;
             background-image: none !important;
             transform: translateY(-1px);
         }
