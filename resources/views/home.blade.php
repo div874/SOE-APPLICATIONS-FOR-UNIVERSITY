@@ -102,7 +102,7 @@
         <div class="col-md-12 d-flex align-items-stretch">
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card border-0 shadow-sm" style="border-radius: 14px; background: #ffffff;">
-                    <div class="card-header text-center py-4" style="background: #d92323; border-top-left-radius: 14px; border-top-right-radius: 14px;">
+                    <div class="card-header text-center py-4" style="background: #1e293b; border-top-left-radius: 14px; border-top-right-radius: 14px;">
                         <h3 class="card-title text-white font-weight-bold mb-1" style="font-size: 1.8rem;">Welcome to BTCS Portal, {{ Auth::user()->name }}!</h3>
                         <p class="text-white-50 mb-0">Bubere Technology Consulting Services - Global Education & Technology Solutions</p>
                     </div>

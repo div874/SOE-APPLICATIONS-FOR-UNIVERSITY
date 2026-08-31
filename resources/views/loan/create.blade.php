@@ -63,17 +63,17 @@
                                 <div class="form-row mb-3">
                                     <div class="form-group col-md-2">
                                         <label for="title">Title</label>
-                                        <input type="text" name="title" id="title" class="form-control" required>
+                                        <input type="text" name="title" id="title" class="form-control" value="{{ old('title', $user->title ?? '') }}" required>
                                         <p>(Mr/Mrs/Miss/etc)</p>
                                     </div>
                                     <div class="form-group col-md-5">
                                         <label for="firstname">First Name</label>
-                                        <input type="text" name="firstname" id="firstname" class="form-control" required>
+                                        <input type="text" name="firstname" id="firstname" class="form-control" value="{{ old('firstname', $user->firstname ?? (explode(' ', $user->name)[0] ?? '')) }}" required>
                                         <p>(As shown on Photo ID)</p>
                                     </div>
                                     <div class="form-group col-md-5">
                                         <label for="surname">Surname</label>
-                                        <input type="text" name="surname" id="surname" class="form-control" required>
+                                        <input type="text" name="surname" id="surname" class="form-control" value="{{ old('surname', $user->surname ?? (explode(' ', $user->name)[1] ?? '')) }}" required>
                                         <p>(As shown on Photo ID)</p>
                                     </div>
                                 </div>
@@ -87,7 +87,7 @@
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label for="preferred_name">What is your preferred first name?</label>
-                                        <input type="text" name="preferred_name" id="preferred_name" class="form-control"
+                                        <input type="text" name="preferred_name" id="preferred_name" class="form-control" value="{{ old('preferred_name', $user->firstname ?? $user->name) }}"
                                             required>
                                         <p>(First name, or name you prefer to be called)</p>
                                     </div>
@@ -96,19 +96,18 @@
                                 <div class="form-row mb-3">
                                     <div class="form-group col-md-6">
                                         <label for="dob">Date of Birth</label>
-                                        <input type="date" name="dob" id="dob" class="form-control" required>
+                                        <input type="date" name="dob" id="dob" class="form-control" value="{{ old('dob', $user->dob ?? '') }}" required>
                                         <p>(dd/mm/yyyy)</p>
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label for="sex">What is your sex?</label>
                                         <select name="sex" id="sex" class="form-control" required>
                                             <option value="" disabled selected>Select</option>
-                                            <option value="Male">Male</option>
-                                            <option value="Female">Female</option>
-                                            <option value="Other">Other</option>
+                                            <option value="Male" {{ old('sex', $user->sex ?? '') == 'Male' ? 'selected' : '' }}>Male</option>
+                                            <option value="Female" {{ old('sex', $user->sex ?? '') == 'Female' ? 'selected' : '' }}>Female</option>
+                                            <option value="Other" {{ old('sex', $user->sex ?? '') == 'Other' ? 'selected' : '' }}>Other</option>
                                         </select>
-                                        <p>Please use the sex recorded on one of your legal documents such as birth
-                                            certificate, Gender Recognition Certificate, or passport</p>
+                                        <p>Please use the sex recorded on legal documents</p>
                                     </div>
                                 </div>
 
@@ -164,34 +163,34 @@
                                 <div class="form-row mb-3">
                                     <div class="form-group col-md-3">
                                         <label for="house_no">House Name/Number</label>
-                                        <input type="text" name="house_no" id="house_no" class="form-control" required>
+                                        <input type="text" name="house_no" id="house_no" class="form-control" value="{{ old('house_no', $user->house_no ?? '') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label for="street">Street</label>
-                                        <input type="text" name="street" id="street" class="form-control" required>
+                                        <input type="text" name="street" id="street" class="form-control" value="{{ old('street', $user->street ?? '') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label for="town_city">Town/City</label>
-                                        <input type="text" name="town_city" id="town_city" class="form-control" required>
+                                        <input type="text" name="town_city" id="town_city" class="form-control" value="{{ old('town_city', $user->town_city ?? '') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label for="post_code">Post Code</label>
-                                        <input type="text" name="post_code" id="post_code" class="form-control" required>
+                                        <input type="text" name="post_code" id="post_code" class="form-control" value="{{ old('post_code', $user->post_code ?? '') }}" required>
                                     </div>
                                 </div>
 
                                 <div class="form-row mb-3">
                                     <div class="form-group col-md-3">
                                         <label for="country">Country</label>
-                                        <input type="text" name="country" id="country" class="form-control" required>
+                                        <input type="text" name="country" id="country" class="form-control" value="{{ old('country', $user->country ?? '') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label for="email">Email</label>
-                                        <input type="email" name="email" id="email" class="form-control" required>
+                                        <input type="email" name="email" id="email" class="form-control" value="{{ old('email', $user->email) }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label for="mobile">Mobile</label>
-                                        <input type="tel" name="mobile" id="mobile" class="form-control" required>
+                                        <input type="tel" name="mobile" id="mobile" class="form-control" value="{{ old('mobile', $user->mobile ?? '') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label for="phone">Phone (Landline)</label>
@@ -264,19 +263,16 @@
                                 <div class="form-row mb-3">
                                     <div class="form-group col-md-4">
                                         <label for="country_birth">What is your country of birth?</label>
-                                        <input type="text" name="country_birth" id="country_birth" class="form-control"
+                                        <input type="text" name="country_birth" id="country_birth" class="form-control" value="{{ old('country_birth', $user->country_birth ?? $user->country ?? '') }}"
                                             required>
-                                        <p>For the purpose of this question, select United Kingdom if you were born in the
-                                            Channel Islands or Isle of Man.</p>
+                                        <p>For the purpose of this question, select United Kingdom if born in Channel Islands / Isle of Man.</p>
                                     </div>
 
                                     <div class="form-group col-md-4">
                                         <label for="nationality">What is your nationality?</label>
-                                        <input type="text" name="nationality" id="nationality" class="form-control"
+                                        <input type="text" name="nationality" id="nationality" class="form-control" value="{{ old('nationality', $user->nationality ?? '') }}"
                                             required>
-                                        <p>Select your nationality as it appears in your passport. If you have dual
-                                            nationality, select the nationality that provides you with the right to study in
-                                            the UK without a student visa.</p>
+                                        <p>Select your nationality as it appears in your passport.</p>
                                     </div>
 
                                     <div class="form-group col-md-4">

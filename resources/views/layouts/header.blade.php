@@ -168,7 +168,7 @@
             <br> <br> <br> <br> <br> <br> <br> <br> 
 
 
-            <li class="nav-item rounded p-3 text-white" style="background: #d92323; margin: 15px; box-shadow: 0 4px 12px rgba(217, 35, 35, 0.25);">
+            <li class="nav-item rounded p-3 text-white" style="background: #1e293b; margin: 15px; box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);">
                 <a class="text-white text-decoration-none" href="mailto:info@btcs.com">
                     <h6 class="font-weight-bold mb-1 text-white"><i class="ti-headphone-alt mr-1"></i> BTCS Support</h6>
                     <small style="color: rgba(255,255,255,0.9); line-height: 1.4; display: block;">Questions or issues? We're happy to assist you.<br>Email: <strong>info@btcs.com</strong></small>

@@ -142,11 +142,21 @@
         <div class="col-lg-12 grid-margin stretch-card">
             <div class="card">
                 <div class="card-body">
-                    <h4 class="card-title font-weight-bold">Applications & Offers</h4>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+                        <div>
+                            <h4 class="card-title font-weight-bold text-dark mb-1">Applications & Offers</h4>
+                            <p class="text-muted small mb-0">View all submitted loan applications and active university offers.</p>
+                        </div>
+                        @if(!auth()->user()->is_admin)
+                            <a href="{{ route('loan.create') }}" class="btn btn-primary font-weight-bold shadow-sm">
+                                <i class="ti-plus mr-1"></i> Submit Application to Another University
+                            </a>
+                        @endif
+                    </div>
                     
                     <!-- Search Bar -->
                     <div class="mb-3">
-                        <input type="text" class="form-control" id="search-bar" placeholder="Search applications by keyword...">
+                        <input type="text" class="form-control" id="search-bar" placeholder="Search applications by university, course, or application number...">
                     </div>
 
                     <div class="table-responsive">
@@ -190,7 +200,7 @@
                                     </td>
 
                                     <td>
-                                        <a href="{{ route('loan.show', $application->id) }}" target="_blank" class="btn btn-danger btn-sm mb-1">View Form</a>
+                                        <a href="{{ route('loan.show', $application->id) }}" target="_blank" class="btn btn-primary btn-sm mb-1">View Form</a>
                                         <a href="{{ route('documents.index') }}" class="btn btn-warning btn-sm mb-1">Documents</a>
 
                                         @if(auth()->user()->is_admin)

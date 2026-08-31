@@ -16,7 +16,20 @@ class User extends Authenticatable
         'password',
         'university',
         'role',
-        'is_admin',  // Ensure 'is_admin' is in the fillable properties
+        'is_admin',
+        'title',
+        'firstname',
+        'surname',
+        'dob',
+        'sex',
+        'mobile',
+        'house_no',
+        'street',
+        'town_city',
+        'post_code',
+        'country',
+        'nationality',
+        'country_birth',
     ];
 
     protected $hidden = [

@@ -17,22 +17,22 @@
     <!-- BTCS Modern Theme & Layout Styles -->
     <style>
         :root {
-            --btcs-primary: #d92323;
-            --btcs-slate: #2c3345;
-            --btcs-cyan: #0099db;
+            --btcs-primary: #1e293b;
+            --btcs-accent: #be123c;
+            --btcs-cyan: #0284c7;
             --btcs-bg-light: #f8fafc;
         }
 
         body {
             background-color: var(--btcs-bg-light);
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            color: var(--btcs-slate);
+            color: #1e293b;
         }
 
         .navbar {
             background: #ffffff !important;
-            border-bottom: 3px solid var(--btcs-primary) !important;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 2px solid #e2e8f0 !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
         }
 
         .navbar .navbar-brand-wrapper {
@@ -40,10 +40,9 @@
         }
 
         .card {
-            border-radius: 14px !important;
-            border: 1px solid rgba(226, 232, 240, 0.8) !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04) !important;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 12px !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
         }
 
         /* Solid Color Buttons matching Logo */
@@ -56,15 +55,15 @@
         }
 
         .btn-primary {
-            background: #d92323 !important;
+            background: #1e293b !important;
             background-image: none !important;
             border: none !important;
             color: #ffffff !important;
-            box-shadow: 0 3px 10px rgba(217, 35, 35, 0.25) !important;
+            box-shadow: 0 3px 8px rgba(30, 41, 59, 0.2) !important;
         }
 
         .btn-primary:hover {
-            background: #b91c1c !important;
+            background: #334155 !important;
             background-image: none !important;
             transform: translateY(-1px);
         }

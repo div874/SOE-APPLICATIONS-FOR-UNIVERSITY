@@ -17,16 +17,8 @@ class LoanApplicationController extends Controller
     // Show form to create a loan application
     public function create()
     {
-        // Check if a loan application already exists for this user
-        $existingApplication = LoanApplication::where('user_id', Auth::id())->exists();
-
-        if ($existingApplication) {
-            // Redirect with a message indicating that the application already exists
-            return redirect()->back()->with('message', 'You have already submitted an application.');
-        }
-
-        // Show the form if no application exists
-        return view('loan.create');
+        $user = Auth::user();
+        return view('loan.create', compact('user'));
     }
 
     // Store a new loan application
@@ -103,19 +95,31 @@ class LoanApplicationController extends Controller
         ]);
 
 
-        // Check if a loan application already exists for this user
-        $existingApplication = LoanApplication::where('user_id', Auth::id())->exists();
-
-        if ($existingApplication) {
-            // If an application already exists, return an error response or redirect
-            return response()->json(['error' => 'You have already submitted an application and cannot submit another.'], 409);
-        }
-
         // Create the new loan application
         $loanApplication = LoanApplication::create(array_merge($validated, [
             'user_id' => Auth::id(),
             'status' => 'pending',
         ]));
+
+        // Auto-fill user profile with basic details if empty
+        $user = Auth::user();
+        if ($user) {
+            $user->update(array_filter([
+                'title' => $user->title ?? $validated['title'] ?? null,
+                'firstname' => $user->firstname ?? $validated['firstname'] ?? null,
+                'surname' => $user->surname ?? $validated['surname'] ?? null,
+                'dob' => $user->dob ?? $validated['dob'] ?? null,
+                'sex' => $user->sex ?? $validated['sex'] ?? null,
+                'mobile' => $user->mobile ?? $validated['mobile'] ?? null,
+                'house_no' => $user->house_no ?? $validated['house_no'] ?? null,
+                'street' => $user->street ?? $validated['street'] ?? null,
+                'town_city' => $user->town_city ?? $validated['town_city'] ?? null,
+                'post_code' => $user->post_code ?? $validated['post_code'] ?? null,
+                'country' => $user->country ?? $validated['country'] ?? null,
+                'nationality' => $user->nationality ?? $validated['nationality'] ?? null,
+                'country_birth' => $user->country_birth ?? $validated['country_birth'] ?? null,
+            ]));
+        }
 
         // Add the application ID to the email data
         $emailData = $validated;

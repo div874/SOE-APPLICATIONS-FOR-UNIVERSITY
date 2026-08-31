@@ -21,13 +21,24 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
-            'university' => 'required|string',
+            'university' => 'nullable|string',
+            'title' => 'nullable|string',
+            'firstname' => 'nullable|string',
+            'surname' => 'nullable|string',
+            'dob' => 'nullable|date',
+            'sex' => 'nullable|string',
+            'mobile' => 'nullable|string',
+            'house_no' => 'nullable|string',
+            'street' => 'nullable|string',
+            'town_city' => 'nullable|string',
+            'post_code' => 'nullable|string',
+            'country' => 'nullable|string',
+            'nationality' => 'nullable|string',
+            'country_birth' => 'nullable|string',
             'password' => 'nullable|string|min:6|confirmed',
         ]);
 
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
-        $user->university = $validated['university'];
+        $user->fill($validated);
 
         if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
@@ -35,6 +46,6 @@ class ProfileController extends Controller
 
         $user->save();
 
-        return redirect()->back()->with('success', 'Profile updated successfully!');
+        return redirect()->back()->with('success', 'Profile updated successfully! Default information saved for applications.');
     }
 }
