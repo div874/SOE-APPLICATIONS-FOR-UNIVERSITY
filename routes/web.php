@@ -29,7 +29,27 @@ Route::get('/home', [HomeController::class, 'index'])->middleware('auth')->name(
 Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 
 
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\DisbursementController;
+
 Route::group(['middleware' => 'auth'], function () {
+    // Profile Routes
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    // Notification Routes
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications', [NotificationController::class, 'store'])->name('notifications.store');
+
+    // Disbursement Routes
+    Route::get('/disbursement', [DisbursementController::class, 'index'])->name('disbursement.index');
+    Route::post('/disbursement/bank/{id}', [DisbursementController::class, 'updateBankDetails'])->name('disbursement.bank');
+
+    // Loan Offer Routes
+    Route::post('/application/{id}/issue-offer', [LoanApplicationController::class, 'issueOffer'])->name('loan.issueOffer');
+    Route::post('/application/{id}/respond-offer', [LoanApplicationController::class, 'respondOffer'])->name('loan.respondOffer');
+
     // Loan Routes for Admin and Student
     Route::get('/application', [LoanApplicationController::class, 'index'])->name('loan.index'); // Show all applications for both Admin and Student
     Route::get('/application/create', [LoanApplicationController::class, 'create'])->name('loan.create'); // Show form to create a new application

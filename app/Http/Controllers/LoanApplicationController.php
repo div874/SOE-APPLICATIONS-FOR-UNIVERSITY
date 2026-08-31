@@ -220,4 +220,79 @@ public function index()
         // Output the PDF to the browser for download
         return $dompdf->stream('application_details_SOEIBC0000' . $application->id . '.pdf');
     }
+
+    // Admin issues loan offer
+    public function issueOffer(Request $request, $id)
+    {
+        $application = LoanApplication::findOrFail($id);
+
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'offer_amount' => 'required|numeric|min:0',
+            'interest_rate' => 'required|numeric|min:0',
+            'repayment_months' => 'required|integer|min:1',
+        ]);
+
+        $application->update([
+            'offer_amount' => $validated['offer_amount'],
+            'interest_rate' => $validated['interest_rate'],
+            'repayment_months' => $validated['repayment_months'],
+            'offer_status' => 'Offered',
+            'status' => 'Approved',
+        ]);
+
+        // Send notification to student
+        \App\Models\Notification::create([
+            'user_id' => $application->user_id,
+            'title' => 'Loan Offer Issued 🎉',
+            'message' => 'Congratulations! A loan offer of £' . number_format($validated['offer_amount'], 2) . ' at ' . $validated['interest_rate'] . '% interest has been issued. Please accept or decline your offer in My Applications.',
+            'type' => 'offer',
+        ]);
+
+        return redirect()->back()->with('success', 'Loan offer issued successfully to the student!');
+    }
+
+    // Student accepts or declines loan offer
+    public function respondOffer(Request $request, $id)
+    {
+        $application = LoanApplication::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'response' => 'required|in:Accepted,Declined',
+        ]);
+
+        $application->update([
+            'offer_status' => $validated['response'],
+            'disbursement_status' => $validated['response'] === 'Accepted' ? 'In Progress' : 'Not Started',
+        ]);
+
+        if ($validated['response'] === 'Accepted') {
+            // Create default disbursement tranches
+            $tranche1 = $application->offer_amount * 0.6;
+            $tranche2 = $application->offer_amount * 0.4;
+
+            \App\Models\Disbursement::create([
+                'loan_application_id' => $application->id,
+                'tranche_name' => 'Tranche 1 (Tuition Fees)',
+                'amount' => $tranche1,
+                'scheduled_date' => now()->addDays(14)->format('Y-m-d'),
+                'status' => 'In Progress',
+            ]);
+
+            \App\Models\Disbursement::create([
+                'loan_application_id' => $application->id,
+                'tranche_name' => 'Tranche 2 (Living Expenses)',
+                'amount' => $tranche2,
+                'scheduled_date' => now()->addDays(90)->format('Y-m-d'),
+                'status' => 'Scheduled',
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'You have successfully ' . strtolower($validated['response']) . ' the loan offer!');
+    }
 }

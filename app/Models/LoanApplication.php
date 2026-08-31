@@ -77,6 +77,14 @@ class LoanApplication extends Model
         'signature',  // Added field
         'today_date',  // Added field
         'status',   // The status of the application (e.g., pending, approved, rejected)
+        'offer_amount',
+        'interest_rate',
+        'repayment_months',
+        'offer_status',
+        'disbursement_status',
+        'bank_name',
+        'account_no',
+        'ifsc_code',
     ];
 
      /**
@@ -85,6 +93,14 @@ class LoanApplication extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get disbursements for this loan application.
+     */
+    public function disbursements()
+    {
+        return $this->hasMany(Disbursement::class);
     }
 }
 

@@ -23,25 +23,37 @@
             </li>
         </ul>
         <ul class="navbar-nav navbar-nav-right">
+            @auth
+            <li class="nav-item dropdown mr-3">
+                <a class="nav-link count-indicator" href="{{ route('notifications.index') }}">
+                    <i class="icon-bell menu-icon" style="font-size: 20px;"></i>
+                    @php
+                        $unreadCount = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
+                    @endphp
+                    @if($unreadCount > 0)
+                        <span class="count badge badge-danger" style="position: relative; top: -10px; right: 8px;">{{ $unreadCount }}</span>
+                    @endif
+                </a>
+            </li>
+            @endauth
             <li class="nav-item nav-profile dropdown">
                 <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
                     <i class="icon-head menu-icon"> {{ Auth::user()->name }}</i>
                     <span class="badge badge-info ml-2" style="font-size: 11px;">{{ Auth::user()->university ?? 'IBC Manchester' }}</span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
-                    <!-- <a class="dropdown-item">
-                        <i class="icon-head menu-icon"></i>
-                        My Profile
-                    </a> -->
+                    <a class="dropdown-item" href="{{ route('profile.index') }}">
+                        <i class="icon-head menu-icon text-primary"></i>
+                        Profile & University
+                    </a>
                     
                     <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                         @csrf
-                        <button href="{{ route('logout') }}" type="submit" class="dropdown-item">
+                        <button type="submit" class="dropdown-item">
                             <i class="ti-power-off text-primary"></i>
                             Logout
                         </button>
-
-                        </form>
+                    </form>
                 </div>
             </li>
         </ul>
@@ -61,7 +73,7 @@
                     <span class="menu-title">Home</span>
                 </a>
             </li>
-@endif
+        @endif
              @if(auth()->user()->is_admin) 
              
              <li class="nav-item">
@@ -74,11 +86,17 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('loan.index') }}">
                 <i class="icon-layout menu-icon"></i>
-                    <span class="menu-title">All Application</span>
+                    <span class="menu-title">All Applications</span>
                 </a>
             </li>
 
-          
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('disbursement.index') }}">
+                    <i class="icon-bar-graph menu-icon"></i>
+                    <span class="menu-title">Disbursements</span>
+                </a>
+            </li>
+
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('loan.create') }}">
                     <i class="icon-paper menu-icon"></i>
@@ -98,16 +116,36 @@
 
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('documents.index') }}">
-                    <i class="icon-upload menu-icon menu-icon"></i>
+                    <i class="icon-upload menu-icon"></i>
                     <span class="menu-title">Documents Upload</span>
                 </a>
             </li>
 
-
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('loan.index') }}">
                     <i class="icon-head menu-icon"></i>
-                    <span class="menu-title">My Application</span>
+                    <span class="menu-title">My Application & Offer</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('disbursement.index') }}">
+                    <i class="icon-bar-graph menu-icon"></i>
+                    <span class="menu-title">Disbursement Status</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('notifications.index') }}">
+                    <i class="icon-bell menu-icon"></i>
+                    <span class="menu-title">Notifications</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('profile.index') }}">
+                    <i class="icon-cog menu-icon"></i>
+                    <span class="menu-title">Profile & University</span>
                 </a>
             </li>
 @endif
