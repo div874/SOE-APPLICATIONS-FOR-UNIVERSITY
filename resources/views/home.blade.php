@@ -43,7 +43,7 @@
             <div class="col-md-6 grid-margin stretch-card">
                 <div class="card tale-bg">
                     <div class="card-people mt-auto">
-                        <img src="public/images/dashboard/people.svg" alt="people">
+                        <img src="{{ asset('images/dashboard/people.svg') }}" alt="people">
 
                     </div>
                 </div>
@@ -123,7 +123,7 @@
                         </ul>
                     </div>
 
-                    <img src="{{ asset('public/images/design_education.jpg') }}">
+                    <img src="{{ asset('images/design_education.jpg') }}">
                     <br><br>
                     <div class="text-center mb-4">
                         <a href="{{ route('loan.create') }}" class="btn btn-success"

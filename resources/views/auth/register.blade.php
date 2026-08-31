@@ -7,16 +7,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>SOEIBC</title>
     <!-- plugins:css -->
-    <link rel="stylesheet" href="{{ asset('public/vendors/feather/feather.css') }}">
-    <link rel="stylesheet" href="{{ asset('public/vendors/ti-icons/css/themify-icons.css') }}">
-    <link rel="stylesheet" href="{{ asset('public/vendors/css/vendor.bundle.base.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendors/feather/feather.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendors/ti-icons/css/themify-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendors/css/vendor.bundle.base.css') }}">
     <!-- endinject -->
     <!-- Plugin css for this page -->
     <!-- End plugin css for this page -->
     <!-- inject:css -->
-    <link rel="stylesheet" href="{{ asset('public/css/vertical-layout-light/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/vertical-layout-light/style.css') }}">
     <!-- endinject -->
-        <link rel="shortcut icon" href="{{ asset('public/images/favicon.png') }}" />
+        <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
 </head>
 
 <body>
@@ -27,7 +27,7 @@
                     <div class="col-lg-4 mx-auto">
                         <div class="auth-form-light text-left py-5 px-4 px-sm-5">
                             <div class="brand-logo">
-                                <img src="{{ asset('public/images/logo.jpg') }}" alt="logo"
+                                <img src="{{ asset('images/logo.jpg') }}" alt="logo"
                                     style="width:200px;">
                             </div>
                             <h4>Hello! let's get started</h4>
@@ -99,16 +99,16 @@
     </div>
    <!-- container-scroller -->
     <!-- plugins:js -->
-    <script src="{{ asset('public/vendors/js/vendor.bundle.base.js') }}"></script>
+    <script src="{{ asset('vendors/js/vendor.bundle.base.js') }}"></script>
     <!-- endinject -->
     <!-- Plugin js for this page -->
     <!-- End plugin js for this page -->
     <!-- inject:js -->
-    <script src="{{ asset('public/js/off-canvas.js') }}"></script>
-    <script src="{{ asset('public/js/hoverable-collapse.js') }}"></script>
-    <script src="{{ asset('public/js/template.js') }}"></script>
-    <script src="{{ asset('public/js/settings.js') }}"></script>
-    <script src="{{ asset('public/js/todolist.js') }}"></script>
+    <script src="{{ asset('js/off-canvas.js') }}"></script>
+    <script src="{{ asset('js/hoverable-collapse.js') }}"></script>
+    <script src="{{ asset('js/template.js') }}"></script>
+    <script src="{{ asset('js/settings.js') }}"></script>
+    <script src="{{ asset('js/todolist.js') }}"></script>
     <!-- endinject -->
     <!-- endinject -->
 </body>

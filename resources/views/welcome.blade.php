@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="public/images/favicon.png" />
+    <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
     <title>Loan Processing Application</title>
     <style>
         body {
             font-family: 'Roboto', sans-serif;
             color: #333;
-            background: url('public/images/background.webp') no-repeat center center fixed;
+            background: url("{{ asset('images/background.webp') }}") no-repeat center center fixed;
             background-size: cover; /* Full-screen background */
             padding: 0;
             margin: 0;
@@ -60,7 +60,7 @@
 <body>
 
     <div class="overlay">
-        <img src="{{ asset('public/images/logo.jpg') }}" alt="Company Logo" class="logo"> <!-- Replace with your logo URL -->
+        <img src="{{ asset('images/logo.jpg') }}" alt="Company Logo" class="logo"> <!-- Replace with your logo URL -->
         <h2>WELCOME</h2>
         <p>Expert guidance for your educational journey abroad. International Business College Manchester.</p>
         <a href="{{ route('login') }}" class="btn btn-custom">Login</a>

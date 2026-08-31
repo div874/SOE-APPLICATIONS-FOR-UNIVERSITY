@@ -7,11 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <link rel="stylesheet" href="{{ asset('public/ibcform/base.min.css')}}" />
-  <link rel="stylesheet" href="{{ asset('public/ibcform/fancy.min.css')}}" />
-  <link rel="stylesheet" href="{{ asset('public/ibcform/main.css')}}" />
-  <script src="{{ asset('public/ibcform/compatibility.min.js')}}"></script>
-  <script src="{{ asset('public/ibcform/theViewer.min.js')}}"></script>
+  <link rel="stylesheet" href="{{ asset('ibcform/base.min.css')}}" />
+  <link rel="stylesheet" href="{{ asset('ibcform/fancy.min.css')}}" />
+  <link rel="stylesheet" href="{{ asset('ibcform/main.css')}}" />
+  <script src="{{ asset('ibcform/compatibility.min.js')}}"></script>
+  <script src="{{ asset('ibcform/theViewer.min.js')}}"></script>
   <script>
     try {
       theViewer.defaultViewer = new theViewer.Viewer({});
@@ -74,7 +74,7 @@
     <div id="page-container">
       <div id="pf1" class="pf w0 h0" data-page-no="1">
         <div class="pc pc1 w0 h0">
-          <img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg1.png')}}" />
+          <img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg1.png')}}" />
           <div class="t m0 x1 h1 y1 ff1 fs0 fc0 sc0 ls0 ws0">Please complete the below form and return to</div>
           <div class="t m0 x1 h1 y2 ff1 fs0 fc0 sc0 ls0 ws0">enquiries@ibc-manchester.com</div>
           <div class="t m0 x1 h1 y3 ff1 fs0 fc0 sc0 ls0 ws0">If completing the form by hand, please print </div>
@@ -326,7 +326,7 @@
       </div>
 
       <div id="pf2" class="pf w0 h0" data-page-no="2">
-        <div class="pc pc2 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg2.png')}}" />
+        <div class="pc pc2 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg2.png')}}" />
           <div class="t m0 x25 h3 y4a ff2 fs0 fc2 sc0 ls0 ws0">Course</div>
           <div class="t m0 x25 h3 y4b ff2 fs0 fc1 sc0 ls0 ws0">From the list below please select the type of course you are applying for.</div>
           <div class="t m0 x25 h1 y4c ff1 fs0 fc1 sc0 ls0 ws0">If you need any information about the types of course we offer, and the entry requirements, please visit our </div>
@@ -446,7 +446,7 @@
 
 
       <div id="pf3" class="pf w0 h0" data-page-no="3">
-        <div class="pc pc3 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg3.png')}}" />
+        <div class="pc pc3 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg3.png')}}" />
           <div class="t m0 x29 h3 y67 ff2 fs0 fc2 sc0 ls0 ws0">Nationality</div>
           <div class="t m0 x29 h4 y68 ff1 fs2 fc0 sc0 ls0 ws0">What is your country of birth?</div>
           <div class="c x2d y8e w9 h13">
@@ -570,7 +570,7 @@
       </div>
 
       <div id="pf4" class="pf w0 h0" data-page-no="4">
-        <div class="pc pc4 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg4.png')}}" />
+        <div class="pc pc4 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg4.png')}}" />
           <div class="t m0 x29 h3 yac ff2 fs0 fc2 sc0 ls0 ws0">GCSE English Language (Level 2), or Equivalent Level 2 Qualification</div>
           <div class="t m0 x3 h10 yad ff1 fs6 fc1 sc0 ls0 ws0">For all undergraduate degrees, you will be required to provide proof of your English language qualification. If you do not have a </div>
           <div class="t m0 x3 h10 yae ff1 fs6 fc1 sc0 ls0 ws0">GCSE or equivalent qualification, state &quot;NO&quot; and you will be invited to complete our English language assessments and attend an </div>
@@ -694,7 +694,7 @@
 
 
       <div id="pf5" class="pf w0 h0" data-page-no="5">
-        <div class="pc pc5 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg5.png')}}" />
+        <div class="pc pc5 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg5.png')}}" />
           <div class="t m0 x29 h3 yc4 ff2 fs0 fc1 sc0 ls0 ws0">Please provide details of an academic or professional referee. Your referee will receive an email from us.</div>
           <div class="t m0 x29 h3 yc5 ff2 fs0 fc1 sc0 ls0 ws0">Your referee should not be related to you.</div>
 
@@ -918,7 +918,7 @@
 
       <!-- page 6 -->
       <div id="pf6" class="pf w0 h0" data-page-no="6">
-        <div class="pc pc6 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg6.png')}}" />
+        <div class="pc pc6 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg6.png')}}" />
           <div class="c x4 y102 w10 h19">
             <div class="t m0 x0 h8 y103 ff3 fs5 fc1 sc0 ls0 ws0">{{ $application->last_college }}</div>
           </div>
@@ -1031,7 +1031,7 @@
 
 
       <div id="pf7" class="pf w0 h0" data-page-no="7">
-        <div class="pc pc7 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('public/ibcform/bg7.png')}}" />
+        <div class="pc pc7 w0 h0"><img class="bi x0 y0 w0 h0" alt="" src="{{ asset('ibcform/bg7.png')}}" />
           <div class="t m0 x47 h3 y10d ff2 fs0 fc2 sc0 ls0 ws0">Further Information and Documents</div>
           <div class="t m0 x47 h4 y10e ff1 fs2 fc0 sc0 ls0 ws0">Once you have submitted your application, you will be required to submit specified documents through the online Self </div>
           <div class="t m0 x47 h4 y10f ff1 fs2 fc0 sc0 ls0 ws0">Service Centre. For example, you will be required to submit proof of any qualification, an ID document and proof of </div>
