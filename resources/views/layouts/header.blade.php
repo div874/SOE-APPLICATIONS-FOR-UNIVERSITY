@@ -25,7 +25,8 @@
         <ul class="navbar-nav navbar-nav-right">
             <li class="nav-item nav-profile dropdown">
                 <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
-                <i class="icon-head menu-icon"> {{ Auth::user()->name }}</i>
+                    <i class="icon-head menu-icon"> {{ Auth::user()->name }}</i>
+                    <span class="badge badge-info ml-2" style="font-size: 11px;">{{ Auth::user()->university ?? 'IBC Manchester' }}</span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
                     <!-- <a class="dropdown-item">
