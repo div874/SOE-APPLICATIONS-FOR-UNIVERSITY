@@ -23,6 +23,7 @@ class RegisterController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'university' => 'required|string',
+            'role' => 'nullable|string|in:student,university,bank',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
@@ -30,10 +31,17 @@ class RegisterController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'university' => $validated['university'],
+            'role' => $validated['role'] ?? 'student',
             'password' => Hash::make($validated['password']),
         ]);
 
         Auth::login($user);
+
+        if ($user->role === 'university') {
+            return redirect()->route('university.dashboard');
+        } elseif ($user->role === 'bank') {
+            return redirect()->route('bank.dashboard');
+        }
 
         return redirect('/home');
     }
