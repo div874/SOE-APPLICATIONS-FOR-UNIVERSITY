@@ -34,6 +34,7 @@ class LoanApplication extends Model
         'course',  // Added field
         'course_start',  // Added field
         'university',    // Target University for this application
+        'university_id',
         'country_birth',  // Added field
         'nationality',  // Added field
         'dual_nationality',  // Added field
@@ -102,6 +103,11 @@ class LoanApplication extends Model
     public function disbursements()
     {
         return $this->hasMany(Disbursement::class);
+    }
+
+    public function universityModel()
+    {
+        return $this->belongsTo(University::class, 'university_id');
     }
 }
 

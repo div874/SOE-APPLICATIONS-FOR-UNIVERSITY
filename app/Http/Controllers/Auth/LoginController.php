@@ -24,6 +24,12 @@ class LoginController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
+            \App\Models\AuditLog::create([
+                'user_id' => Auth::id(),
+                'action' => 'User Login',
+                'details' => 'User logged into the system.',
+                'ip_address' => $request->ip(),
+            ]);
             return redirect()->intended('/home'); // Redirect after successful login
         }
 
@@ -35,6 +41,15 @@ class LoginController extends Controller
     // Logout the user
     public function logout(Request $request)
     {
+        if (Auth::check()) {
+            \App\Models\AuditLog::create([
+                'user_id' => Auth::id(),
+                'action' => 'User Logout',
+                'details' => 'User logged out of the system.',
+                'ip_address' => $request->ip(),
+            ]);
+        }
+        
         Auth::logout();
         return redirect('/');
     }

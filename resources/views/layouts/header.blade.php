@@ -104,23 +104,55 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.universities.index') }}">
+                        <i class="icon-head menu-icon"></i>
+                        <span class="menu-title">University Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.users.index', ['role' => 'student']) }}">
+                        <i class="icon-head menu-icon"></i>
+                        <span class="menu-title">Student Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.users.index', ['role' => 'bank']) }}">
+                        <i class="icon-columns menu-icon"></i>
+                        <span class="menu-title">Loan Partner Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="{{ route('loan.index') }}">
                         <i class="icon-layout menu-icon"></i>
-                        <span class="menu-title">All Applications</span>
+                        <span class="menu-title">Application Management</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('disbursement.index') }}">
-                        <i class="icon-bar-graph menu-icon"></i>
-                        <span class="menu-title">Disbursements</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('loan.create') }}">
+                    <a class="nav-link" href="{{ route('admin.documents.index') }}">
                         <i class="icon-paper menu-icon"></i>
-                        <span class="menu-title">Application Form</span>
+                        <span class="menu-title">Document Verification</span>
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.cms.index') }}">
+                        <i class="icon-grid-2 menu-icon"></i>
+                        <span class="menu-title">CMS & Content Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('notifications.index') }}">
+                        <i class="icon-bell menu-icon"></i>
+                        <span class="menu-title">Notification Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.audit_logs.index') }}">
+                        <i class="icon-file menu-icon"></i>
+                        <span class="menu-title">Audit Logs</span>
+                    </a>
+                </li>
+
             @else
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/home') }}">

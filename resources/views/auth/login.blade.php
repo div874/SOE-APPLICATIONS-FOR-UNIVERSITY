@@ -10,37 +10,14 @@
     <link rel="stylesheet" href="{{ asset('vendors/css/vendor.bundle.base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vertical-layout-light/style.css') }}">
     <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
+    <!-- BTCS Consistent Theme -->
+    <link rel="stylesheet" href="{{ asset('css/theme-overrides.css') }}">
     <style>
-        body {
-            background: #f8fafc;
-            min-height: 100vh;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            color: #2c3345;
-        }
         .auth-card {
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-        }
-        .btn-primary-btcs {
-            background: #1e293b !important;
-            background-image: none !important;
-            border: none;
-            color: #ffffff;
-            font-weight: 700;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
-        }
-        .btn-primary-btcs:hover {
-            background: #334155 !important;
-        }
-        .role-btn-group .btn {
-            font-size: 11px;
-            padding: 8px 4px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            font-weight: 700;
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
         }
     </style>
 </head>
@@ -61,32 +38,7 @@
                             <h4 class="font-weight-bold text-dark text-center mb-1">Welcome to BTCS Portal</h4>
                             <p class="text-muted text-center small mb-4">Select your role or enter credentials to sign in.</p>
 
-                            <!-- Quick Role Selector Buttons -->
-                            <div class="mb-4 bg-light p-3 rounded">
-                                <label class="font-weight-bold small text-uppercase text-muted d-block mb-2">Quick Role Login Demo:</label>
-                                <div class="row role-btn-group">
-                                    <div class="col-6 col-md-3 px-1">
-                                        <button type="button" class="btn btn-outline-primary btn-block" onclick="fillRole('student@example.com')">
-                                            👨‍🎓 Student
-                                        </button>
-                                    </div>
-                                    <div class="col-6 col-md-3 px-1">
-                                        <button type="button" class="btn btn-outline-info btn-block" onclick="fillRole('university@example.com')">
-                                            🏫 University
-                                        </button>
-                                    </div>
-                                    <div class="col-6 col-md-3 px-1">
-                                        <button type="button" class="btn btn-outline-dark btn-block" onclick="fillRole('bank@example.com')">
-                                            🏦 Bank Partner
-                                        </button>
-                                    </div>
-                                    <div class="col-6 col-md-3 px-1">
-                                        <button type="button" class="btn btn-outline-danger btn-block" onclick="fillRole('admin@example.com')">
-                                            🛠️ Admin
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+
 
                             <form method="POST" action="{{ route('login') }}">
                                 @csrf
@@ -154,11 +106,6 @@
     <script src="{{ asset('js/hoverable-collapse.js') }}"></script>
     <script src="{{ asset('js/template.js') }}"></script>
 
-    <script>
-        function fillRole(email) {
-            document.getElementById('exampleInputEmail1').value = email;
-            document.getElementById('exampleInputPassword1').value = 'password123';
-        }
-    </script>
+
 </body>
 </html>

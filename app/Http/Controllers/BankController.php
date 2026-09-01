@@ -12,13 +12,68 @@ use Illuminate\Support\Facades\Auth;
 class BankController extends Controller
 {
     // Bank Partner Dashboard
-    public function dashboard()
+    public function dashboard(Request $request)
     {
-        $applications = LoanApplication::with('user', 'disbursements')
-            ->orderBy('created_at', 'desc')
-            ->get();
+        $query = LoanApplication::with('user', 'disbursements');
 
-        return view('bank.dashboard', compact('applications'));
+        // Filtering
+        if ($request->filled('search')) {
+            $query->whereHas('user', function($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhere('email', 'like', '%' . $request->search . '%');
+            })->orWhere('id', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('status')) {
+            $query->where('bank_status', $request->status);
+        }
+
+        if ($request->filled('course')) {
+            $query->where('course', 'like', '%' . $request->course . '%');
+        }
+
+        $applications = $query->orderBy('created_at', 'desc')->get();
+
+        // Calculate KPIs
+        $stats = [
+            'total_applications' => LoanApplication::count(),
+            'pending_reviews' => LoanApplication::whereNull('bank_status')->orWhere('bank_status', 'Under Review')->count(),
+            'total_sanctioned' => LoanApplication::where('bank_status', 'Approved')->sum('offer_amount') ?? 0,
+            'avg_processing_time' => '3 Days', // Mock logic for display
+        ];
+
+        return view('bank.dashboard', compact('applications', 'stats'));
+    }
+
+    public function exportCsv(Request $request)
+    {
+        $applications = LoanApplication::with('user')->get();
+        $csvData = "App No.,Applicant Name,Course,Bank Status,Offer Amount\n";
+        foreach ($applications as $app) {
+            $csvData .= "BTCS" . str_pad($app->id, 5, '0', STR_PAD_LEFT) . "," .
+                        ($app->firstname . ' ' . $app->surname) . "," .
+                        $app->course . "," .
+                        $app->bank_status . "," .
+                        $app->offer_amount . "\n";
+        }
+
+        return response($csvData)
+            ->header('Content-Type', 'text/csv')
+            ->header('Content-Disposition', 'attachment; filename="loan_applications.csv"');
+    }
+
+    public function bulkUpdate(Request $request)
+    {
+        $request->validate([
+            'application_ids' => 'required|array',
+            'bulk_status' => 'required|string',
+        ]);
+
+        LoanApplication::whereIn('id', $request->application_ids)->update([
+            'bank_status' => $request->bulk_status
+        ]);
+
+        return redirect()->back()->with('success', 'Bulk update applied successfully!');
     }
 
     // Assessment & Sanction Details View

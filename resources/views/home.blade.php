@@ -98,6 +98,44 @@
 
 @if(!auth()->user()->is_admin)
 <div class="content-wrapper" style="padding: 20px;">
+
+    <!-- Analytical KPI Section -->
+    <div class="row mb-4">
+        <div class="col-md-3 stretch-card transparent">
+            <div class="card card-tale">
+                <div class="card-body">
+                    <p class="mb-4">My Applications</p>
+                    <p class="fs-30 mb-2">{{ $studentStats['total_applications'] }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 stretch-card transparent">
+            <div class="card card-dark-blue">
+                <div class="card-body">
+                    <p class="mb-4">Pending Documents</p>
+                    <p class="fs-30 mb-2">{{ $studentStats['pending_documents'] }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 stretch-card transparent">
+            <div class="card card-light-blue">
+                <div class="card-body">
+                    <p class="mb-4">Unread Alerts</p>
+                    <p class="fs-30 mb-2">{{ $studentStats['unread_notifications'] }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 stretch-card transparent">
+            <div class="card card-light-danger">
+                <div class="card-body">
+                    <p class="mb-4">Profile Completion</p>
+                    <p class="fs-30 mb-2">{{ $studentStats['profile_completion'] }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Banner (Moved Down) -->
     <div class="row">
         <div class="col-md-12 d-flex align-items-stretch">
             <div class="col-md-12 grid-margin stretch-card">

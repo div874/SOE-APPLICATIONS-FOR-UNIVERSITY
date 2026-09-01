@@ -38,6 +38,9 @@ use App\Http\Controllers\BankController;
 Route::group(['middleware' => 'auth'], function () {
     // Bank Partner Portal Routes
     Route::get('/bank/dashboard', [BankController::class, 'dashboard'])->name('bank.dashboard');
+    Route::get('/bank/export', [BankController::class, 'exportCsv'])->name('bank.export');
+    Route::post('/bank/bulk-action', [BankController::class, 'bulkUpdate'])->name('bank.bulkUpdate');
+    
     Route::get('/bank/application/{id}/assessment', [BankController::class, 'assessment'])->name('bank.assessment');
     Route::post('/bank/application/{id}/assessment', [BankController::class, 'updateAssessment'])->name('bank.updateAssessment');
     Route::post('/bank/application/{id}/decision', [BankController::class, 'updateDecision'])->name('bank.updateDecision');
@@ -104,6 +107,25 @@ Route::group(['middleware' => 'auth'], function () {
     // routes/web.php
     Route::get('/admin/documents/application/{applicationId}', [DocumentController::class, 'showUserDocumentsForAdmin'])->name('documents.admin.user');
 
+
+    // Admin User Management Routes
+    Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+        Route::get('/users/{role}', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
+        Route::get('/users/{role}/create', [\App\Http\Controllers\Admin\UserController::class, 'create'])->name('users.create');
+        Route::post('/users/{role}', [\App\Http\Controllers\Admin\UserController::class, 'store'])->name('users.store');
+        Route::get('/users/{role}/{user}/edit', [\App\Http\Controllers\Admin\UserController::class, 'edit'])->name('users.edit');
+        Route::put('/users/{role}/{user}', [\App\Http\Controllers\Admin\UserController::class, 'update'])->name('users.update');
+        Route::delete('/users/{role}/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('users.destroy');
+
+        Route::get('/documents', [\App\Http\Controllers\Admin\DocumentVerificationController::class, 'index'])->name('documents.index');
+        Route::put('/documents/{document}', [\App\Http\Controllers\Admin\DocumentVerificationController::class, 'update'])->name('documents.update');
+        
+        Route::resource('cms', \App\Http\Controllers\Admin\CmsController::class);
+        
+        Route::get('/audit-logs', [\App\Http\Controllers\Admin\AuditLogController::class, 'index'])->name('audit_logs.index');
+
+        Route::resource('universities', \App\Http\Controllers\Admin\UniversityController::class);
+    });
 
 });
 

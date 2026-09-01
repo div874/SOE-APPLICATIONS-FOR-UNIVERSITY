@@ -15,6 +15,7 @@ class User extends Authenticatable
         'email',
         'password',
         'university',
+        'university_id',
         'role',
         'is_admin',
         'title',
@@ -47,5 +48,10 @@ class User extends Authenticatable
     public function loanApplications()
     {
         return $this->hasMany(LoanApplication::class);
+    }
+
+    public function universityModel()
+    {
+        return $this->belongsTo(University::class, 'university_id');
     }
 }

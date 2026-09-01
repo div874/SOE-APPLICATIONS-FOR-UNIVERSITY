@@ -9,10 +9,15 @@ class Document extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'filename', 'filepath'];
+    protected $fillable = ['user_id', 'filename', 'filepath', 'status', 'verified_by'];
 
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function verifiedBy()
+    {
+        return $this->belongsTo(User::class, 'verified_by');
     }
 }
