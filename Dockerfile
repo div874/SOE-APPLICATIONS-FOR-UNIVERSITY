@@ -48,4 +48,4 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 RUN chmod -R 777 /var/www/html/storage /var/www/html/bootstrap/cache
 
 # Start Apache and run migrations on startup
-CMD sed -i "s/80/$PORT/g" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && php artisan config:clear && php artisan cache:clear && touch database/database.sqlite && php artisan migrate --force && chmod -R 777 /var/www/html/storage /var/www/html/bootstrap/cache && apache2-foreground
+CMD sed -i "s/80/$PORT/g" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && touch database/database.sqlite && php artisan config:clear && php artisan cache:clear && php artisan migrate --force && chmod -R 777 /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database/database.sqlite && apache2-foreground
